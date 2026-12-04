@@ -1,82 +1,619 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tepozán - Planta Medicinal Endémica de Santiago Yeche</title>
-<style>
-  body { font-family: Arial, sans-serif; background: #eaf5e9; color: #2d3a2d; margin: 0; padding: 0; }
-  header { background: #2e7d32; color: white; text-align: center; padding: 30px; }
-  header h1 { margin: 0; font-size: 38px; }
-  header p { font-size: 18px; }
-  .container { max-width: 850px; margin: 20px auto; background: white; padding: 25px; border-radius: 15px; box-shadow: 0 0 15px rgba(0,0,0,0.1); }
-  h2 { color: #2e7d32; text-align: center; border-bottom: 2px solid #a5d6a7; padding-bottom: 5px; }
-  img { width: 100%; border-radius: 12px; display: block; }
-  ul { line-height: 1.8; }
-  .alerta { background: #fff3cd; border-left: 5px solid #ff9800; padding: 15px; border-radius: 8px; margin-top: 20px; }
-  .alerta h2 { color: #856404; }
-  .frase { background: #e8f5e9; border-left: 5px solid #2e7d32; padding: 20px; border-radius: 10px; text-align: center; font-size: 19px; margin-top: 25px; }
-  footer { text-align: center; background: #2e7d32; color: white; padding: 15px; margin-top: 20px; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tepozán (Buddleja cordata) - Santiago Yeche, Jocotitlán</title>
+  <!-- Tailwind CSS para diseño responsivo y moderno -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tipografías Google Fonts amigables y legibles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* Configuración de tipografía y paleta pastel personalizada */
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #fdfbf7;
+      color: #2c3e35;
+      scroll-behavior: smooth;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    /* Gradientes pasteles suaves y llamativos */
+    .hero-pastel {
+      background: linear-gradient(135deg, #d8f3dc 0%, #e0fbfc 50%, #f3e8ff 100%);
+    }
+
+    .card-mint {
+      background-color: #e8f8f0;
+      border: 2px solid #b7e4c7;
+    }
+
+    .card-lavender {
+      background-color: #f4eeff;
+      border: 2px solid #dcd0ff;
+    }
+
+    .card-peach {
+      background-color: #fff0e6;
+      border: 2px solid #ffd6ba;
+    }
+
+    .card-sky {
+      background-color: #e6f4fa;
+      border: 2px solid #bde0fe;
+    }
+
+    .card-lemon {
+      background-color: #fefae0;
+      border: 2px solid #faedcd;
+    }
+
+    .card-rose {
+      background-color: #ffeef2;
+      border: 2px solid #ffccd5;
+    }
+
+    /* Animaciones suaves para tarjetas */
+    .hover-float {
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    }
+    .hover-float:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 28px rgba(45, 74, 62, 0.12);
+    }
+
+    /* Estilo de pestañas activas */
+    .tab-btn.active {
+      background-color: #40916c;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(64, 145, 108, 0.3);
+    }
+
+    /* Patrón sutil de puntos decorativos */
+    .bg-dots {
+      background-image: radial-gradient(#b7e4c7 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+    }
+  </style>
 </head>
-<body>
+<body class="bg-dots antialiased">
 
-<header>
-  <h1>Tepozán</h1>
-  <p><i>Buddleja cordata</i> - Planta Medicinal Endémica de Santiago Yeche</p>
-</header>
+  <!-- Barra de navegación rápida -->
+  <nav class="sticky top-0 z-50 bg-white/85 backdrop-blur-md border-b border-emerald-100 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="text-2xl">🌿</span>
+        <span class="font-display font-bold text-emerald-800 text-lg sm:text-xl">Tepozán · Santiago Yeche</span>
+      </div>
+      <div class="flex flex-wrap gap-2 sm:gap-4 text-xs sm:text-sm font-bold text-emerald-900">
+        <a href="#que-es" class="px-3 py-1.5 rounded-full bg-emerald-50 hover:bg-emerald-100 transition">¿Qué es?</a>
+        <a href="#caracteristicas" class="px-3 py-1.5 rounded-full bg-purple-50 hover:bg-purple-100 transition">Características</a>
+        <a href="#usos" class="px-3 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 transition">Usos y Ecología</a>
+        <a href="#preparacion" class="px-3 py-1.5 rounded-full bg-sky-50 hover:bg-sky-100 transition">Preparación</a>
+      </div>
+    </div>
+  </nav>
 
-<div class="container">
-  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Buddleja_cordata.jpg/800px-Buddleja_cordata.jpg" alt="Planta Tepozán en Santiago Yeche" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?w=800&q=80';">
+  <!-- HERO BANNER EN TONOS PASTEL -->
+  <header class="hero-pastel relative overflow-hidden pt-10 pb-14 px-4 border-b-4 border-emerald-200">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      
+      <!-- Columna de texto principal -->
+      <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-emerald-200 shadow-sm text-emerald-800 text-sm font-bold">
+          <span>🇲🇽 Planta Endémica de México</span>
+          <span>•</span>
+          <span>📍 Jocotitlán, Edo. Méx.</span>
+        </div>
 
-  <h2>¿Qué es el Tepozán?</h2>
-  <p>El Tepozán es una planta endémica de México, es decir, que nace y crece de forma natural en nuestro país y no se encuentra en otras partes del mundo. En nuestra comunidad de <b>Santiago Yeche</b>, Jocotitlán, Estado de México, es una planta muy conocida y valorada por las familias.</p>
-  <p>Crece en los cerros, en las orillas de los caminos, en los terrenos y cerca de las milpas. No necesita muchos cuidados, resiste el frío, el sol y la sequía, por eso se da muy bien en nuestra comunidad.</p>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-emerald-950 leading-tight">
+          El Tepozán <span class="block text-2xl sm:text-3xl font-semibold text-purple-800 italic mt-1">(Buddleja cordata)</span>
+        </h1>
 
-  <h2>Características del Tepozán en Santiago Yeche</h2>
-  <ul>
-    <li><b>Nombre científico:</b> <i>Buddleja cordata</i></li>
-    <li><b>Nombre común en la comunidad:</b> Tepozán</li>
-    <li><b>Altura:</b> Puede crecer de 2 a 8 metros, como un arbusto grande o árbol pequeño.</li>
-    <li><b>Hojas:</b> Alargadas, verdes por arriba y blanquecinas y suavecitas por abajo.</li>
-    <li><b>Flores:</b> Pequeñas, blancas o amarillentas, en forma de espigas, que atraen a las abejas y mariposas.</li>
-    <li><b>Corteza:</b> Color café, un poco rasposa.</li>
-    <li><b>Dónde crece en Santiago Yeche:</b> En el cerro, en las veredas, cerca de las casas y en las orillas de la milpa.</li>
-  </ul>
+        <p class="text-lg sm:text-xl text-slate-700 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+          Tesoro botánico y medicinal de nuestra comunidad de <strong class="text-emerald-900 bg-emerald-100/80 px-2 py-0.5 rounded-lg">Santiago Yeche</strong>. Conocimiento ancestral transmitido por nuestros abuelos para aliviar la fiebre y cuidar la tierra.
+        </p>
 
-  <h2>El Tepozán en mi comunidad</h2>
-  <p>En Santiago Yeche, el Tepozán forma parte de los conocimientos de nuestros abuelos y abuelas. Ellos nos enseñaron que las plantas del campo también curan y que debemos cuidarlas. Cuando alguien tiene fiebre, sobre todo los niños, las familias buscan hojas de Tepozán para ayudar a bajarla.</p>
-  <p>Además, el Tepozán ayuda al medio ambiente de la comunidad: protege el suelo del cerro, da sombra y sirve de alimento para los insectos polinizadores. Por eso es importante no cortarlo todo y dejar que siga creciendo.</p>
+        <!-- Etiquetas destacadas pastel -->
+        <div class="flex flex-wrap justify-center lg:justify-start gap-3 pt-2">
+          <span class="px-4 py-2 rounded-2xl card-mint text-emerald-900 font-bold text-sm shadow-sm">🌡️ Baja la fiebre</span>
+          <span class="px-4 py-2 rounded-2xl card-lavender text-purple-900 font-bold text-sm shadow-sm">🐝 Atrae polinizadores</span>
+          <span class="px-4 py-2 rounded-2xl card-peach text-orange-900 font-bold text-sm shadow-sm">🏔️ Resiste frío y sequía</span>
+        </div>
+      </div>
 
-  <h2>Uso Medicinal: Para bajar la fiebre</h2>
-  <p>En Santiago Yeche el Tepozán se usa principalmente para:</p>
-  <ul>
-    <li><b>Bajar la fiebre.</b> Se usa cuando una persona tiene el cuerpo caliente por gripa o por infección, para ayudar a refrescar el cuerpo y sentirse mejor.</li>
-  </ul>
+      <!-- Columna de Imagen Principal Real con tarjeta flotante -->
+      <div class="lg:col-span-5">
+        <div class="bg-white p-3.5 rounded-3xl shadow-xl border-2 border-emerald-200 relative">
+          <div class="overflow-hidden rounded-2xl aspect-[4/3] bg-emerald-50 relative">
+            <!-- Fotografía real de árbol/arbusto completo de Buddleja cordata en su hábitat natural -->
+            <img 
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Buddleja_cordata.jpg/800px-Buddleja_cordata.jpg" 
+              alt="Árbol y arbusto completo de Tepozán (Buddleja cordata) creciendo de forma silvestre en montaña mexicana"
+              class="w-full h-full object-cover hover:scale-105 transition duration-500"
+              onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Buddleja_cordata_kz01.jpg/800px-Buddleja_cordata_kz01.jpg';"
+            />
+            <span class="absolute top-3 left-3 bg-white/95 backdrop-blur-sm text-emerald-950 text-xs font-bold px-3 py-1.5 rounded-full shadow">
+              📸 Ejemplar real de <i>Buddleja cordata</i>
+            </span>
+          </div>
+          <!-- Pie de foto explicativo conectado con la información principal -->
+          <div class="mt-3 px-2 space-y-1">
+            <p class="text-xs text-slate-700 leading-snug">
+              <strong>Porte silvestre en cerros y milpas:</strong> Arbusto grande o árbol pequeño de 2 a 8 metros que crece de forma natural en los paisajes de México sin necesidad de riego.
+            </p>
+            <div class="flex items-center justify-between text-[11px] text-slate-500 font-bold pt-1 border-t border-emerald-100">
+              <span>Del náhuatl: <i>"Topozan"</i></span>
+              <span class="text-emerald-700">Familia: Scrophulariaceae</span>
+            </div>
+          </div>
+        </div>
+      </div>
 
-  <h2>Forma de Preparación: Baño de Tepozán para la fiebre</h2>
-  <ul>
-    <li>Se cortan varias ramas con hojas limpias de Tepozán.</li>
-    <li>Se ponen a hervir en una olla grande con suficiente agua durante 15 minutos.</li>
-    <li>Se deja enfriar hasta que el agua esté tibia, no caliente.</li>
-    <li>Se cuela y con esa agua tibia se baña a la persona con fiebre o se le ponen paños mojados en la frente, brazos y piernas.</li>
-    <li>Después del baño se debe secar bien, abrigarse y descansar.</li>
-  </ul>
+    </div>
+  </header>
 
-  <div class="alerta">
-    <h2>Precaución</h2>
-    <p>Es un remedio tradicional de la comunidad, no sustituye la atención médica. Si la fiebre es muy alta, dura más de 2 días o la persona se siente muy mal, se debe acudir al centro de salud.</p>
-  </div>
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="max-w-6xl mx-auto px-4 py-10 space-y-14">
 
-  <div class="frase">
-    <p><b>"Las plantas de nuestra comunidad son la medicina de nuestros abuelos, cuidémoslas y usémoslas con respeto y sabiduría."</b></p>
-  </div>
+    <!-- SECCIÓN 1: ¿QUÉ ES EL TEPOZÁN? Y GALERÍA BOTÁNICA REAL DE CADA PARTE -->
+    <section id="que-es" class="bg-white rounded-3xl p-6 sm:p-10 shadow-md border-2 border-emerald-100 space-y-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <span class="inline-block px-3.5 py-1 rounded-full card-lavender text-purple-900 font-bold text-xs uppercase tracking-wider">
+            Identidad y Origen
+          </span>
+          <h2 class="text-3xl font-bold text-emerald-900">¿Qué es el Tepozán?</h2>
+          <p class="text-slate-700 leading-relaxed text-base sm:text-lg">
+            El <strong>Tepozán</strong> es una planta <strong>endémica de México</strong>, es decir, que nace y crece de forma natural en nuestro país y no se encuentra de manera silvestre en otras partes del mundo. En nuestra comunidad de <strong>Santiago Yeche, Jocotitlán, Estado de México</strong>, es una planta muy conocida, respetada y valorada por todas las familias.
+          </p>
+          <p class="text-slate-700 leading-relaxed text-base sm:text-lg">
+            Crece libremente en los cerros, en las orillas de los caminos, en los terrenos y cerca de las milpas. No necesita muchos cuidados: resiste las heladas y el frío de la región, el sol intenso y la sequía, por eso se da tan bien en nuestros paisajes.
+          </p>
+        </div>
 
-</div>
+        <!-- Dato Cultural / Etimología Pastel -->
+        <div class="lg:col-span-5">
+          <div class="card-lemon rounded-3xl p-6 shadow-sm space-y-3">
+            <div class="flex items-center gap-3">
+              <div class="text-3xl bg-white p-3 rounded-2xl shadow-sm">📜</div>
+              <h3 class="font-bold text-amber-950 text-lg sm:text-xl">Sabiduría Ancestral y Significado</h3>
+            </div>
+            <p class="text-amber-900/90 text-sm sm:text-base leading-relaxed">
+              Su nombre proviene del náhuatl <strong>"topozan"</strong>. Desde la época prehispánica, los pueblos originarios del centro de México ya documentaban sus propiedades refrescantes y desinflamatorias en códices medicinales para aliviar calenturas y cuidar la piel.
+            </p>
+          </div>
+        </div>
+      </div>
 
-<footer>
-  <p>Proyecto Escolar - Planta Medicinal Endémica de Santiago Yeche: Tepozán | Hecho con HTML y CSS</p>
-</footer>
+      <!-- GALERÍA BOTÁNICA DE 3 PARTES ESPECÍFICAS CON FOTOS REALES DE BUDDLEJA CORDATA -->
+      <div class="pt-4 border-t border-emerald-100 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-xl sm:text-2xl font-bold text-emerald-950">🔍 Anatomía Real del Tepozán (<i>Buddleja cordata</i>)</h3>
+          <span class="text-xs font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+            Fotografías reales de cada parte de la planta
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Tarjeta Botánica 1: Sus Hojas Suavecitas y Blanquecinas -->
+          <article class="card-sky rounded-3xl overflow-hidden shadow-sm flex flex-col hover-float">
+            <div class="h-52 overflow-hidden relative bg-sky-100">
+              <img 
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Buddleja_cordata_kz02.jpg/800px-Buddleja_cordata_kz02.jpg" 
+                alt="Hojas alargadas de Buddleja cordata con haz verde y envés blanquecino aterciopelado"
+                class="w-full h-full object-cover hover:scale-105 transition duration-500"
+                onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Buddleja_cordata_leaves.jpg/800px-Buddleja_cordata_leaves.jpg';"
+              />
+              <span class="absolute top-3 left-3 bg-white/95 text-sky-950 text-xs font-bold px-3 py-1 rounded-full shadow">
+                🍃 Parte 1: Hojas
+              </span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between space-y-2">
+              <h4 class="font-bold text-lg text-sky-950">Sus Hojas Suavecitas y Blanquecinas</h4>
+              <p class="text-xs sm:text-sm text-sky-900 leading-relaxed">
+                <strong>¿Qué muestra la foto?</strong> Hojas alargadas con haz verde intenso por arriba y un envés blanquecino cubierto de vellosidades muy suavecitas que retienen humedad y se usan en las infusiones medicinales.
+              </p>
+            </div>
+          </article>
+
+          <!-- Tarjeta Botánica 2: Sus Flores en Espiga y Polinizadores -->
+          <article class="card-lemon rounded-3xl overflow-hidden shadow-sm flex flex-col hover-float">
+            <div class="h-52 overflow-hidden relative bg-amber-100">
+              <img 
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Buddleja_cordata_kz01.jpg/800px-Buddleja_cordata_kz01.jpg" 
+                alt="Inflorescencia en espiga con flores pequeñas blancas y amarillentas de Buddleja cordata"
+                class="w-full h-full object-cover hover:scale-105 transition duration-500"
+                onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Buddleja_cordata_01.jpg/800px-Buddleja_cordata_01.jpg';"
+              />
+              <span class="absolute top-3 left-3 bg-white/95 text-amber-950 text-xs font-bold px-3 py-1 rounded-full shadow">
+                🌼 Parte 2: Flores
+              </span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between space-y-2">
+              <h4 class="font-bold text-lg text-amber-950">Sus Flores en Espiga y Polinizadores</h4>
+              <p class="text-xs sm:text-sm text-amber-900 leading-relaxed">
+                <strong>¿Qué muestra la foto?</strong> Racimos densos en forma de espiga compuestos por decenas de flores diminutas de color blanco cremoso o amarillento que atraen abejas, abejorros y mariposas de Santiago Yeche.
+              </p>
+            </div>
+          </article>
+
+          <!-- Tarjeta Botánica 3: Corteza y Tronco Resistente -->
+          <article class="card-peach rounded-3xl overflow-hidden shadow-sm flex flex-col hover-float">
+            <div class="h-52 overflow-hidden relative bg-orange-100">
+              <img 
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Buddleja_cordata_kz03.jpg/800px-Buddleja_cordata_kz03.jpg" 
+                alt="Tronco y corteza café grisácea y rasposa de Buddleja cordata"
+                class="w-full h-full object-cover hover:scale-105 transition duration-500"
+                onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Buddleja_cordata_-_bark.jpg/800px-Buddleja_cordata_-_bark.jpg';"
+              />
+              <span class="absolute top-3 left-3 bg-white/95 text-orange-950 text-xs font-bold px-3 py-1 rounded-full shadow">
+                🪵 Parte 3: Corteza
+              </span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between space-y-2">
+              <h4 class="font-bold text-lg text-orange-950">Corteza y Tronco Resistente</h4>
+              <p class="text-xs sm:text-sm text-orange-900 leading-relaxed">
+                <strong>¿Qué muestra la foto?</strong> Tronco leñoso con corteza color café grisáceo, agrietada y un poco rasposa al tacto, que protege al árbol contra heladas invernales, viento, sol y épocas de sequía.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: CARACTERÍSTICAS EN TARJETAS PASTEL (BENTO GRID) -->
+    <section id="caracteristicas" class="space-y-6">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="inline-block px-4 py-1 rounded-full card-mint text-emerald-900 font-bold text-xs uppercase tracking-wider">
+          Ficha Botánica Comunitaria
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-emerald-950">Características del Tepozán en Santiago Yeche</h2>
+        <p class="text-slate-600">Así podemos identificarlo fácilmente cuando caminamos por nuestra comunidad:</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Tarjeta 1 -->
+        <div class="card-mint rounded-3xl p-6 hover-float">
+          <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-2xl shadow-sm mb-4">🔬</div>
+          <h3 class="font-bold text-lg text-emerald-950">Nombre Científico y Común</h3>
+          <p class="text-sm text-emerald-900 mt-2 leading-relaxed">
+            Conocido científicamente como <strong><i>Buddleja cordata</i></strong>. En nuestra comunidad todas las familias lo llaman <strong>Tepozán</strong> (también conocido en otras regiones como Tepozán blanco).
+          </p>
+        </div>
+
+        <!-- Tarjeta 2 -->
+        <div class="card-lavender rounded-3xl p-6 hover-float">
+          <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-2xl shadow-sm mb-4">📏</div>
+          <h3 class="font-bold text-lg text-purple-950">Altura y Porte</h3>
+          <p class="text-sm text-purple-900 mt-2 leading-relaxed">
+            Puede crecer de <strong>2 a 8 metros de altura</strong>, desarrollándose como un arbusto grande y frondoso o como un árbol pequeño de copa amplia.
+          </p>
+        </div>
+
+        <!-- Tarjeta 3 -->
+        <div class="card-sky rounded-3xl p-6 hover-float">
+          <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-2xl shadow-sm mb-4">🍃</div>
+          <h3 class="font-bold text-lg text-sky-950">Hojas Aterciopeladas</h3>
+          <p class="text-sm text-sky-900 mt-2 leading-relaxed">
+            Son alargadas en forma de lanza: de color <strong>verde intenso por arriba</strong> y <strong>blanquecinas y muy suavecitas por abajo</strong> debido a sus finos vellos protectores.
+          </p>
+        </div>
+
+        <!-- Tarjeta 4 -->
+        <div class="card-lemon rounded-3xl p-6 hover-float">
+          <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-2xl shadow-sm mb-4">🌼</div>
+          <h3 class="font-bold text-lg text-amber-950">Flores en Espiga</h3>
+          <p class="text-sm text-amber-900 mt-2 leading-relaxed">
+            Produce racimos de flores pequeñas, blancas o amarillentas en forma de espigas aromáticas que atraen a <strong>abejas, mariposas y colibríes</strong>.
+          </p>
+        </div>
+
+        <!-- Tarjeta 5 -->
+        <div class="card-peach rounded-3xl p-6 hover-float">
+          <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-2xl shadow-sm mb-4">🪵</div>
+          <h3 class="font-bold text-lg text-orange-950">Corteza y Tronco</h3>
+          <p class="text-sm text-orange-900 mt-2 leading-relaxed">
+            Su corteza es de color <strong>café grisáceo y un poco rasposa</strong> o agrietada, lo que le ayuda a protegerse de los cambios bruscos de temperatura.
+          </p>
+        </div>
+
+        <!-- Tarjeta 6 -->
+        <div class="card-rose rounded-3xl p-6 hover-float">
+          <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-2xl shadow-sm mb-4">🏡</div>
+          <h3 class="font-bold text-lg text-rose-950">Dónde Crece en Yeche</h3>
+          <p class="text-sm text-rose-900 mt-2 leading-relaxed">
+            Habita en el <strong>cerro, en las veredas, cerca de las casas y en las orillas de la milpa</strong>, formando parte del paisaje cotidiano de Santiago Yeche.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: INTERACTIVA - USOS MEDICINALES, ECOLOGÍA Y COMUNIDAD -->
+    <section id="usos" class="bg-white rounded-3xl p-6 sm:p-10 shadow-md border-2 border-purple-100 space-y-6">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="inline-block px-4 py-1 rounded-full card-peach text-orange-900 font-bold text-xs uppercase tracking-wider">
+          Conocimiento Vivo
+        </span>
+        <h2 class="text-3xl font-bold text-emerald-950">El Tepozán en Nuestra Comunidad</h2>
+        <p class="text-slate-600 text-sm sm:text-base">Selecciona una categoría para explorar su importancia medicinal, ecológica y cultural:</p>
+      </div>
+
+      <!-- Botones de pestañas interactivas -->
+      <div class="flex flex-wrap justify-center gap-3">
+        <button onclick="cambiarTab('fiebre', this)" class="tab-btn active px-5 py-2.5 rounded-2xl font-bold text-sm transition bg-emerald-100 text-emerald-900">
+          🌡️ Uso Principal: Fiebre
+        </button>
+        <button onclick="cambiarTab('otros-usos', this)" class="tab-btn px-5 py-2.5 rounded-2xl font-bold text-sm transition bg-purple-100 text-purple-900">
+          🌿 Otros Beneficios Tradicionales
+        </button>
+        <button onclick="cambiarTab('ecologia', this)" class="tab-btn px-5 py-2.5 rounded-2xl font-bold text-sm transition bg-sky-100 text-sky-900">
+          🦋 Cuidado del Medio Ambiente
+        </button>
+      </div>
+
+      <!-- Contenido dinámico de pestañas -->
+      <div id="tab-fiebre" class="tab-content card-mint rounded-3xl p-6 sm:p-8 transition-all">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-8 space-y-3">
+            <h3 class="text-2xl font-bold text-emerald-950">Herencia de Nuestros Abuelos para Bajar la Fiebre</h3>
+            <p class="text-emerald-900 leading-relaxed">
+              En <strong>Santiago Yeche</strong>, el Tepozán forma parte fundamental de los conocimientos de nuestros abuelos y abuelas. Ellos nos enseñaron que las plantas del campo también curan y que debemos cuidarlas con gratitud.
+            </p>
+            <p class="text-emerald-900 leading-relaxed">
+              Cuando alguien tiene <strong>fiebre</strong> —sobre todo los niños—, las familias buscan hojas frescas de Tepozán para preparar baños tibios o compresas. Se usa cuando una persona tiene el cuerpo caliente por gripa o infección, ayudando a refrescar el organismo, calmar el malestar y favorecer el descanso.
+            </p>
+          </div>
+          <div class="md:col-span-4 bg-white/80 rounded-2xl p-5 border border-emerald-200 text-center space-y-2">
+            <div class="text-5xl">🌡️💧</div>
+            <p class="font-bold text-emerald-950">Acción Refrescante</p>
+            <p class="text-xs text-slate-600">Sus hojas contienen compuestos naturales como flavonoides y taninos con efecto antiinflamatorio y suavizante sobre la piel.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-otros-usos" class="tab-content hidden card-lavender rounded-3xl p-6 sm:p-8 transition-all">
+        <div class="space-y-4">
+          <h3 class="text-2xl font-bold text-purple-950">Otros Usos en la Medicina Tradicional Mexicana</h3>
+          <p class="text-purple-900">Además de bajar la fiebre en nuestra comunidad, en distintas regiones de México el Tepozán es valorado por sus múltiples propiedades:</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+            <div class="bg-white/90 p-4 rounded-2xl border border-purple-200">
+              <div class="text-2xl mb-1">🩹</div>
+              <h4 class="font-bold text-purple-950">Cicatrizante de Heridas</h4>
+              <p class="text-xs text-slate-700 mt-1">El lavado con infusión de hojas se emplea tradicionalmente para limpiar raspones leves y ayudar a desinflamar golpes.</p>
+            </div>
+            <div class="bg-white/90 p-4 rounded-2xl border border-purple-200">
+              <div class="text-2xl mb-1">💆‍♂️</div>
+              <h4 class="font-bold text-purple-950">Dolor de Cabeza y Cuerpo</h4>
+              <p class="text-xs text-slate-700 mt-1">Las hojas frescas aplicadas en las sienes o en fomentos tibios ayudan a aliviar la pesadez causada por el calor o el resfriado.</p>
+            </div>
+            <div class="bg-white/90 p-4 rounded-2xl border border-purple-200">
+              <div class="text-2xl mb-1">🦴</div>
+              <h4 class="font-bold text-purple-950">Alivio de Reumas</h4>
+              <p class="text-xs text-slate-700 mt-1">Los baños calientes con ramas de Tepozán reconfortan las articulaciones cansadas después del trabajo en el campo.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-ecologia" class="tab-content hidden card-sky rounded-3xl p-6 sm:p-8 transition-all">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-8 space-y-3">
+            <h3 class="text-2xl font-bold text-sky-950">Guardián Ecológico de Santiago Yeche</h3>
+            <p class="text-sky-900 leading-relaxed">
+              El Tepozán no solo cuida nuestra salud, también protege el medio ambiente de la comunidad:
+            </p>
+            <ul class="space-y-2 text-sky-950 text-sm sm:text-base">
+              <li>🌱 <strong>Protege el suelo del cerro:</strong> Sus raíces firmes evitan la erosión de la tierra durante las lluvias fuertes.</li>
+              <li>🐝 <strong>Refugio de polinizadores:</strong> Sus flores producen néctar abundante para abejas nativas, mariposas y abejorros esenciales para la milpa.</li>
+              <li>🌳 <strong>Recolección responsable:</strong> Es muy importante <strong>no cortarlo todo ni arrancarlo de raíz</strong>; solo debemos podar algunas ramas con respeto para que siga creciendo.</li>
+            </ul>
+          </div>
+          <div class="md:col-span-4 bg-white/80 rounded-2xl p-5 border border-sky-200 text-center space-y-2">
+            <div class="text-5xl">🌻🐝</div>
+            <p class="font-bold text-sky-950">Aliado de la Milpa</p>
+    <!-- SECCIÓN 4: PREPARACIÓN VISUAL DEL REMEDIO (PASO A PASO CON IMÁGENES REALES COHERENTES) -->
+    <section id="preparacion" class="space-y-8">
+      <div class="text-center max-w-3xl mx-auto space-y-2">
+        <span class="inline-block px-4 py-1 rounded-full card-sky text-sky-900 font-bold text-xs uppercase tracking-wider">
+          Receta Tradicional Paso a Paso
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-emerald-950">Preparación: Baño de Tepozán para la Fiebre</h2>
+        <p class="text-slate-600">Cada fotografía muestra exactamente la etapa correspondiente de la preparación en los hogares de nuestra comunidad:</p>
+      </div>
+
+      <!-- Galería Visual del Proceso de Preparación con Imágenes Reales Alineadas a Cada Fase -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Fase 1: Recolección de ramas y hojas limpias -->
+        <div class="bg-white rounded-3xl overflow-hidden shadow-md border-2 border-emerald-200 flex flex-col hover-float">
+          <div class="h-52 overflow-hidden relative bg-emerald-100">
+            <img 
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Buddleja_cordata_kz02.jpg/800px-Buddleja_cordata_kz02.jpg" 
+              alt="Ramas y hojas verdes frescas de Tepozán recolectadas y limpias para el remedio"
+              class="w-full h-full object-cover hover:scale-105 transition duration-500"
+              onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=800&q=80';"
+            />
+            <span class="absolute top-3 left-3 bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+              Fase 1: Recolección limpia
+            </span>
+          </div>
+          <div class="p-5 flex-1 bg-emerald-50/60 space-y-2">
+            <h4 class="font-bold text-emerald-950 text-base">1. Recolección de ramas y hojas limpias</h4>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <strong>En la imagen:</strong> Ramas frescas con hojas sanas de Tepozán. Se cortan sin dañar el arbusto y se lavan con agua limpia para quitar el polvo del camino antes de llevarlas a la cocina.
+            </p>
+          </div>
+        </div>
+
+        <!-- Fase 2: Hervir en olla grande durante 15 minutos -->
+        <div class="bg-white rounded-3xl overflow-hidden shadow-md border-2 border-amber-200 flex flex-col hover-float">
+          <div class="h-52 overflow-hidden relative bg-amber-100">
+            <img 
+              src="https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?auto=format&fit=crop&w=800&q=80" 
+              alt="Hojas herbales medicinales hirviendo en olla con agua caliente liberando vapor"
+              class="w-full h-full object-cover hover:scale-105 transition duration-500"
+              onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=800&q=80';"
+            />
+            <span class="absolute top-3 left-3 bg-amber-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+              Fase 2: Cocción (15 min)
+            </span>
+          </div>
+          <div class="p-5 flex-1 bg-amber-50/60 space-y-2">
+            <h4 class="font-bold text-amber-950 text-base">2. Hervir en olla grande durante 15 minutos</h4>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <strong>En la imagen:</strong> Cocción de las hojas en abundante agua hirviendo. Durante 15 minutos el vapor y el calor extraen las sustancias refrescantes del Tepozán, tiñendo el agua de un tono verdoso-ámbar.
+            </p>
+          </div>
+        </div>
+
+        <!-- Fase 3: Enfriar hasta quedar tibia y aplicar en baño o paños -->
+        <div class="bg-white rounded-3xl overflow-hidden shadow-md border-2 border-sky-200 flex flex-col hover-float">
+          <div class="h-52 overflow-hidden relative bg-sky-100">
+            <img 
+              src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80" 
+              alt="Cuenco con infusión herbal tibia y toalla limpia doblada para aplicar compresas refrescantes"
+              class="w-full h-full object-cover hover:scale-105 transition duration-500"
+              onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=800&q=80';"
+            />
+            <span class="absolute top-3 left-3 bg-sky-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+              Fase 3: Baño y paños tibios
+            </span>
+          </div>
+          <div class="p-5 flex-1 bg-sky-50/60 space-y-2">
+            <h4 class="font-bold text-sky-950 text-base">3. Enfriar hasta quedar tibia y aplicar en baño o paños</h4>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <strong>En la imagen:</strong> Infusión colada ya tibia acompañada de paños de algodón limpios, listos para bañar suavemente a la persona con fiebre o colocar compresas húmedas en frente, brazos y piernas.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Los 5 Pasos Detallados en Tarjetas Pasteles Numeradas -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <!-- Paso 1 -->
+        <div class="card-mint rounded-3xl p-5 relative hover-float">
+          <div class="w-10 h-10 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center text-lg shadow mb-3">1</div>
+          <h3 class="font-bold text-emerald-950 text-base">Cortar las ramas</h3>
+          <p class="text-xs sm:text-sm text-emerald-900 mt-1.5 leading-relaxed">
+            Se cortan varias ramas con hojas limpias y frescas de Tepozán.
+          </p>
+        </div>
+
+        <!-- Paso 2 -->
+        <div class="card-lemon rounded-3xl p-5 relative hover-float">
+          <div class="w-10 h-10 rounded-full bg-amber-500 text-white font-bold flex items-center justify-center text-lg shadow mb-3">2</div>
+          <h3 class="font-bold text-amber-950 text-base">Hervir 15 minutos</h3>
+          <p class="text-xs sm:text-sm text-amber-900 mt-1.5 leading-relaxed">
+            Se ponen a hervir en una olla grande con suficiente agua durante <strong>15 minutos</strong>.
+          </p>
+        </div>
+
+        <!-- Paso 3 -->
+        <div class="card-sky rounded-3xl p-5 relative hover-float">
+          <div class="w-10 h-10 rounded-full bg-sky-500 text-white font-bold flex items-center justify-center text-lg shadow mb-3">3</div>
+          <h3 class="font-bold text-sky-950 text-base">Dejar entibiar</h3>
+          <p class="text-xs sm:text-sm text-sky-900 mt-1.5 leading-relaxed">
+            Se retira del fuego y se deja enfriar hasta que el agua esté <strong>tibia, nunca caliente</strong>.
+          </p>
+        </div>
+
+        <!-- Paso 4 -->
+        <div class="card-lavender rounded-3xl p-5 relative hover-float">
+          <div class="w-10 h-10 rounded-full bg-purple-500 text-white font-bold flex items-center justify-center text-lg shadow mb-3">4</div>
+          <h3 class="font-bold text-purple-950 text-base">Colar y bañar</h3>
+          <p class="text-xs sm:text-sm text-purple-900 mt-1.5 leading-relaxed">
+            Se cuela y con esa agua tibia se baña a la persona con fiebre o se ponen <strong>paños mojados</strong> en frente, brazos y piernas.
+          </p>
+        </div>
+
+        <!-- Paso 5 -->
+        <div class="card-peach rounded-3xl p-5 relative hover-float">
+          <div class="w-10 h-10 rounded-full bg-orange-500 text-white font-bold flex items-center justify-center text-lg shadow mb-3">5</div>
+          <h3 class="font-bold text-orange-950 text-base">Abrigar y descansar</h3>
+          <p class="text-xs sm:text-sm text-orange-900 mt-1.5 leading-relaxed">
+            Después del baño se debe <strong>secar muy bien, abrigarse</strong> para evitar corrientes de aire y descansar.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 5: PRECAUCIÓN MÉDICA Y FRASE COMUNITARIA -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      
+      <!-- Alerta de Precaución en tono durazno/ámbar pastel -->
+      <div class="lg:col-span-6 bg-[#fff4e4] border-2 border-[#f8c27a] rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-sm">
+        <div class="space-y-3">
+          <div class="inline-flex items-center gap-2 bg-amber-200/80 text-amber-950 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase">
+            <span>⚠️ Importante · Cuidado de la Salud</span>
+          </div>
+          <h2 class="text-2xl font-bold text-amber-950">Precaución</h2>
+          <p class="text-amber-950/90 leading-relaxed text-base">
+            Este baño es un <strong>remedio tradicional de la comunidad</strong> y <strong>no sustituye la atención médica</strong>. Si la fiebre es muy alta, dura más de <strong>2 días</strong> o la persona se siente muy mal, se debe acudir de inmediato al centro de salud.
+          </p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-amber-300/60 text-xs font-bold text-amber-900">
+          💡 Consejo: Nunca apliques agua helada ni alcohol; el agua siempre debe estar tibia.
+        </div>
+      </div>
+
+      <!-- Frase Reflexiva Final en tono menta-lavanda pastel -->
+      <div class="lg:col-span-6 bg-gradient-to-br from-[#e8f8f0] via-[#f4eeff] to-[#e6f4fa] border-2 border-emerald-200 rounded-3xl p-6 sm:p-8 flex flex-col justify-center text-center shadow-sm relative overflow-hidden">
+        <div class="text-4xl mb-3">🌿✨</div>
+        <blockquote class="font-display text-xl sm:text-2xl font-bold text-emerald-950 leading-snug">
+          "Las plantas de nuestra comunidad son la medicina de nuestros abuelos, cuidémoslas y usémoslas con respeto y sabiduría."
+        </blockquote>
+        <p class="text-sm font-bold text-purple-800 mt-4">
+          — Saberes Tradicionales de Santiago Yeche, Jocotitlán
+        </p>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="bg-emerald-900 text-emerald-50 py-8 px-4 mt-12">
+    <div class="max-w-6xl mx-auto text-center space-y-2">
+      <p class="font-display font-bold text-lg">
+        🌿 Proyecto Escolar: Planta Medicinal Endémica de Santiago Yeche — Tepozán (<i>Buddleja cordata</i>)
+      </p>
+      <p class="text-xs sm:text-sm text-emerald-200">
+        Jocotitlán, Estado de México · Conservando la flora nativa y la sabiduría comunitaria
+      </p>
+    </div>
+  </footer>
+
+  <!-- Script sencillo para las pestañas interactivas -->
+  <script>
+    function cambiarTab(tabId, botonSeleccionado) {
+      // Ocultar todos los paneles de contenido
+      const contenidos = document.querySelectorAll('.tab-content');
+      contenidos.forEach(panel => {
+        panel.classList.add('hidden');
+      });
+
+      // Quitar estado activo de todos los botones
+      const botones = document.querySelectorAll('.tab-btn');
+      botones.forEach(btn => {
+        btn.classList.remove('active');
+      });
+
+      // Mostrar el panel elegido y activar su botón
+      const panelActivo = document.getElementById('tab-' + tabId);
+      if (panelActivo) {
+        panelActivo.classList.remove('hidden');
+      }
+      if (botonSeleccionado) {
+        botonSeleccionado.classList.add('active');
+      }
+    }
+  </script>
 
 </body>
-</html>
+          </html>
