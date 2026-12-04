@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -9,753 +8,288 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
-
   <style>
-    /* Tipografía base y fondo pastel suave */
-    body {
-      font-family: 'Nunito', sans-serif;
-      background-color: #fcfaf7;
-      color: #22352c;
-      scroll-behavior: smooth;
-    }
-
-    h1, h2, h3, h4, .font-display {
-      font-family: 'Quicksand', sans-serif;
-    }
-
-    /* Fondo punteado en tonos verde menta pastel */
-    .fondo-pasteles {
-      background-image: radial-gradient(#b7e4c7 1.4px, transparent 1.4px);
-      background-size: 22px 22px;
-    }
-
-    /* Degradado luminoso del encabezado principal */
-    .encabezado-pastel {
-      background: linear-gradient(135deg, #d8f3dc 0%, #d0ebff 48%, #f3e8ff 100%);
-    }
-
-    /* Tokens de colores pasteles */
-    .pastel-menta {
-      background-color: #d8f3dc;
-      border: 2px solid #95d5b2;
-    }
-
-    .pastel-cielo {
-      background-color: #d0ebff;
-      border: 2px solid #90cdf4;
-    }
-
-    .pastel-lavanda {
-      background-color: #ede9fe;
-      border: 2px solid #c4b5fd;
-    }
-
-    .pastel-rosa {
-      background-color: #ffe5ec;
-      border: 2px solid #ffb3c6;
-    }
-
-    .pastel-crema {
-      background-color: #fff3cd;
-      border: 2px solid #ffd166;
-    }
-
-    /* Elevación suave en tarjetas interactivas */
-    .tarjeta-animada {
-      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
-    }
-
-    .tarjeta-animada:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 24px rgba(34, 53, 44, 0.12);
-    }
-
-    /* Pestaña activa */
-    .pestana-btn.activa {
-      background-color: #2d6a4f;
-      color: #ffffff;
-      border-color: #1b4332;
-      box-shadow: 0 4px 12px rgba(45, 106, 79, 0.28);
-    }
-
-    /* Paso completado en la receta tradicional */
-    .paso-tarjeta.completado {
-      opacity: 0.78;
-      border-style: dashed;
-    }
-
-    .paso-tarjeta.completado .paso-texto {
-      text-decoration: line-through;
-    }
-
-    /* Cursor de lupa para imágenes ampliables */
-    .foto-ampliable {
-      cursor: zoom-in;
-    }
+    body { font-family: 'Nunito', sans-serif; background-color: #fcfaf7; color: #22352c; scroll-behavior: smooth; }
+    h1, h2, h3, h4, .font-display { font-family: 'Quicksand', sans-serif; }
+    .fondo-pasteles { background-image: radial-gradient(#b7e4c7 1.4px, transparent 1.4px); background-size: 22px 22px; }
+    .encabezado-pastel { background: linear-gradient(135deg, #d8f3dc 0%, #d0ebff 48%, #f3e8ff 100%); }
+    .pastel-menta { background-color: #d8f3dc; border: 2px solid #95d5b2; }
+    .pastel-cielo { background-color: #d0ebff; border: 2px solid #90cdf4; }
+    .pastel-lavanda { background-color: #ede9fe; border: 2px solid #c4b5fd; }
+    .pastel-rosa { background-color: #ffe5ec; border: 2px solid #ffb3c6; }
+    .pastel-crema { background-color: #fff3cd; border: 2px solid #ffd166; }
+    .tarjeta-animada { transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease; }
+    .tarjeta-animada:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(34, 53, 44, 0.12); }
+    .pestana-btn.activa { background-color: #2d6a4f; color: #ffffff; border-color: #1b4332; box-shadow: 0 4px 12px rgba(45, 106, 79, 0.28); }
+    .paso-tarjeta.completado { opacity: 0.78; border-style: dashed; }
+    .paso-tarjeta.completado .paso-texto { text-decoration: line-through; }
+    .foto-ampliable { cursor: zoom-in; }
   </style>
 </head>
 <body class="fondo-pasteles antialiased selection:bg-emerald-200 selection:text-emerald-950">
 
-  <!-- Barra de navegación superior -->
   <nav class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b-2 border-emerald-200 shadow-xs">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-2.5">
-        <span class="text-2xl" aria-hidden="true">🌿</span>
+        <span class="text-2xl">🌿</span>
         <div>
           <span class="font-display font-bold text-lg text-emerald-950 block leading-none">Tepozán</span>
           <span class="text-xs font-bold text-emerald-800">Santiago Yeche · Jocotitlán, Edo. Méx.</span>
         </div>
       </div>
-
       <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-bold">
         <a href="#que-es" class="px-3 py-1.5 rounded-full hover:bg-emerald-100 text-emerald-950 transition">¿Qué es?</a>
         <a href="#caracteristicas" class="px-3 py-1.5 rounded-full hover:bg-sky-100 text-sky-950 transition">Características</a>
         <a href="#comunidad-usos" class="px-3 py-1.5 rounded-full hover:bg-purple-100 text-purple-950 transition">Usos y Comunidad</a>
         <a href="#preparacion" class="px-3 py-1.5 rounded-full hover:bg-amber-100 text-amber-950 transition">Preparación</a>
         <a href="#galeria" class="px-3 py-1.5 rounded-full hover:bg-rose-100 text-rose-950 transition">Galería</a>
-        <button
-          type="button"
-          onclick="copiarCodigoHTML()"
-          class="px-3.5 py-1.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm transition cursor-pointer"
-        >
-          📋 Copiar HTML
-        </button>
+        <a href="#producto" class="px-3 py-1.5 rounded-full hover:bg-emerald-100 text-emerald-950 transition">Producto</a>
+        <button type="button" onclick="copiarCodigoHTML()" class="px-3.5 py-1.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm transition cursor-pointer">📋 Copiar HTML</button>
       </div>
     </div>
   </nav>
 
-  <!-- Encabezado y tarjeta principal con foto real y datos rápidos -->
+  <!-- ENCABEZADO - FOTO REAL: ÁRBOL COMPLETO -->
   <header class="encabezado-pastel border-b-2 border-emerald-200 py-9 px-4">
     <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-
-      <!-- Columna izquierda: título, introducción y recuadros rápidos -->
       <div class="lg:col-span-7 space-y-5">
         <div class="inline-flex flex-wrap items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-emerald-300 shadow-xs">
-          <span class="text-sm" aria-hidden="true">🇲🇽</span>
-          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-950">
-            Planta Medicinal Endémica · Santiago Yeche, Jocotitlán
-          </span>
+          <span class="text-sm">🇲🇽</span>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-950">Planta Medicinal Endémica · Santiago Yeche, Jocotitlán</span>
         </div>
-
         <div class="space-y-2">
-          <h1 class="text-4xl sm:text-5xl font-bold text-emerald-950 tracking-tight">
-            Tepozán <span class="text-emerald-800 italic font-semibold text-2xl sm:text-3xl">(Buddleja cordata)</span>
-          </h1>
-          <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
-            Conoce el <strong>Tepozán</strong>, planta endémica de México que crece de forma natural en los cerros, orillas de los caminos, terrenos y milpas de <strong>Santiago Yeche, Jocotitlán, Estado de México</strong>, y que forma parte del saber tradicional de nuestras familias.
-          </p>
+          <h1 class="text-4xl sm:text-5xl font-bold text-emerald-950 tracking-tight">Tepozán <span class="text-emerald-800 italic font-semibold text-2xl sm:text-3xl">(Buddleja cordata)</span></h1>
+          <p class="text-base sm:text-lg text-slate-700 leading-relaxed">Conoce el <strong>Tepozán</strong>, planta endémica de México que crece de forma natural en los cerros, orillas de los caminos, terrenos y milpas de <strong>Santiago Yeche, Jocotitlán, Estado de México</strong>, y que forma parte del saber tradicional de nuestras familias.</p>
         </div>
-
-        <!-- Datos rápidos en colores pasteles -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
-          <div class="pastel-menta rounded-2xl p-3.5 tarjeta-animada">
-            <span class="text-xs font-extrabold uppercase text-emerald-900 block">Especie</span>
-            <p class="text-sm font-bold text-emerald-950 italic mt-0.5">Buddleja cordata</p>
-          </div>
-          <div class="pastel-cielo rounded-2xl p-3.5 tarjeta-animada">
-            <span class="text-xs font-extrabold uppercase text-sky-900 block">Altura</span>
-            <p class="text-sm font-bold text-sky-950 mt-0.5">2 a 8 metros</p>
-          </div>
-          <div class="pastel-lavanda rounded-2xl p-3.5 tarjeta-animada">
-            <span class="text-xs font-extrabold uppercase text-purple-900 block">Resistencia</span>
-            <p class="text-sm font-bold text-purple-950 mt-0.5">Frío, sol y sequía</p>
-          </div>
-          <div class="pastel-rosa rounded-2xl p-3.5 tarjeta-animada">
-            <span class="text-xs font-extrabold uppercase text-rose-900 block">Uso principal</span>
-            <p class="text-sm font-bold text-rose-950 mt-0.5">Bajar la fiebre</p>
-          </div>
+          <div class="pastel-menta rounded-2xl p-3.5 tarjeta-animada"><span class="text-xs font-extrabold uppercase text-emerald-900 block">Especie</span><p class="text-sm font-bold text-emerald-950 italic mt-0.5">Buddleja cordata</p></div>
+          <div class="pastel-cielo rounded-2xl p-3.5 tarjeta-animada"><span class="text-xs font-extrabold uppercase text-sky-900 block">Altura</span><p class="text-sm font-bold text-sky-950 mt-0.5">2 a 8 metros</p></div>
+          <div class="pastel-lavanda rounded-2xl p-3.5 tarjeta-animada"><span class="text-xs font-extrabold uppercase text-purple-900 block">Resistencia</span><p class="text-sm font-bold text-purple-950 mt-0.5">Frío, sol y sequía</p></div>
+          <div class="pastel-rosa rounded-2xl p-3.5 tarjeta-animada"><span class="text-xs font-extrabold uppercase text-rose-900 block">Uso principal</span><p class="text-sm font-bold text-rose-950 mt-0.5">Bajar la fiebre</p></div>
         </div>
       </div>
-
-      <!-- Columna derecha: tarjeta principal con foto real del Tepozán -->
       <div class="lg:col-span-5">
         <div class="bg-white p-4 rounded-3xl shadow-xl border-2 border-emerald-300 space-y-3 tarjeta-animada">
           <div class="relative overflow-hidden rounded-2xl aspect-[4/3] bg-emerald-100">
-            <img
-              src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/wAALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQAAPwA="
-              alt="Arbusto y árbol de Tepozán con hojas verdes y ramas en entorno natural"
-              class="w-full h-full object-cover foto-ampliable hover:scale-105 transition duration-500"
-              onclick="abrirVisor(this, 'Tepozán en su entorno natural (Buddleja cordata)', 'Arbusto grande o árbol pequeño de 2 a 8 metros con hojas verdes y ramas en su entorno natural en Santiago Yeche, Jocotitlán, Estado de México.')"
-            />
-            <span class="absolute top-3 left-3 bg-white/95 text-emerald-950 text-xs font-extrabold px-3 py-1.5 rounded-full shadow border border-emerald-200">
-              🔍 Toca para ampliar · Tepozán real
-            </span>
+            <img src="https://inaturalist-open-data.s3.amazonaws.com/photos/345036200/original.jpg" alt="Árbol de Tepozán completo con hojas verdes y tronco" class="w-full h-full object-cover foto-ampliable hover:scale-105 transition duration-500" onclick="abrirVisor(this, 'Tepozán en su entorno natural (Buddleja cordata)', 'Árbol de 2 a 8 metros con hojas verdes y ramas en su entorno natural en Santiago Yeche, Jocotitlán, Estado de México.')" />
+            <span class="absolute top-3 left-3 bg-white/95 text-emerald-950 text-xs font-extrabold px-3 py-1.5 rounded-full shadow border border-emerald-200">🔍 Toca para ampliar · Tepozán real</span>
           </div>
-          <p class="text-xs sm:text-sm text-slate-700 leading-snug px-1">
-            <strong>Tepozán en Santiago Yeche:</strong> Planta endémica de México que crece en cerros, veredas, cerca de las casas y en las orillas de las milpas.
-          </p>
+          <p class="text-xs sm:text-sm text-slate-700 leading-snug px-1"><strong>Tepozán en Santiago Yeche:</strong> Planta endémica de México que crece en cerros, veredas, cerca de las casas y en las orillas de las milpas.</p>
         </div>
       </div>
-
     </div>
   </header>
 
-  <!-- CONTENIDO PRINCIPAL -->
   <main class="max-w-6xl mx-auto px-4 py-10 space-y-14">
 
-    <!-- 1. ¿QUÉ ES EL TEPOZÁN? -->
     <section id="que-es" class="bg-white rounded-3xl p-6 sm:p-10 shadow-md border-2 border-emerald-200 space-y-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-
         <div class="lg:col-span-7 space-y-4">
-          <span class="inline-block px-4 py-1 rounded-full pastel-menta text-emerald-950 font-extrabold text-xs uppercase tracking-wider">
-            Endémica de México
-          </span>
+          <span class="inline-block px-4 py-1 rounded-full pastel-menta text-emerald-950 font-extrabold text-xs uppercase tracking-wider">Endémica de México</span>
           <h2 class="text-3xl sm:text-4xl font-bold text-emerald-950">¿Qué es el Tepozán?</h2>
-          <p class="text-slate-700 leading-relaxed text-base sm:text-lg">
-            El <strong>Tepozán</strong> es una planta endémica de México, es decir, que nace y crece de forma natural en nuestro país y no se encuentra en otras partes del mundo. En nuestra comunidad de <strong>Santiago Yeche</strong>, Jocotitlán, Estado de México, es una planta muy conocida y valorada por las familias.
-          </p>
-          <p class="text-slate-700 leading-relaxed text-base sm:text-lg">
-            Crece en los cerros, en las orillas de los caminos, en los terrenos y cerca de las milpas. No necesita muchos cuidados, resiste el frío, el sol y la sequía, por eso se da muy bien en nuestra comunidad.
-          </p>
+          <p class="text-slate-700 leading-relaxed text-base sm:text-lg">El <strong>Tepozán</strong> es una planta endémica de México, es decir, que nace y crece de forma natural en nuestro país y no se encuentra en otras partes del mundo. En nuestra comunidad de <strong>Santiago Yeche</strong>, Jocotitlán, Estado de México, es una planta muy conocida y valorada por las familias.</p>
+          <p class="text-slate-700 leading-relaxed text-base sm:text-lg">Crece en los cerros, en las orillas de los caminos, en los terrenos y cerca de las milpas. No necesita muchos cuidados, resiste el frío, el sol y la sequía, por eso se da muy bien en nuestra comunidad.</p>
         </div>
-
         <div class="lg:col-span-5 space-y-4">
-          <div class="pastel-crema rounded-3xl p-6 shadow-sm tarjeta-animada">
-            <div class="flex items-center gap-3 mb-2">
-              <span class="text-2xl bg-white p-2.5 rounded-2xl shadow-xs" aria-hidden="true">🌄</span>
-              <h3 class="font-bold text-lg text-amber-950">Resiliencia en el Campo</h3>
-            </div>
-            <p class="text-sm text-amber-950 leading-relaxed">
-              Prospera de manera natural sin requerir cuidados intensivos, adaptándose a las variaciones de frío, sol y sequía de los cerros y bordes de milpa de Santiago Yeche.
-            </p>
-          </div>
-
-          <div class="pastel-cielo rounded-3xl p-6 shadow-sm tarjeta-animada">
-            <div class="flex items-center gap-3 mb-2">
-              <span class="text-2xl bg-white p-2.5 rounded-2xl shadow-xs" aria-hidden="true">🏡</span>
-              <h3 class="font-bold text-lg text-sky-950">Patrimonio Familiar</h3>
-            </div>
-            <p class="text-sm text-sky-950 leading-relaxed">
-              Las familias de Santiago Yeche reconocen el Tepozán como parte de su entorno cotidiano y lo cuidan por su utilidad tradicional y su aporte al paisaje local.
-            </p>
-          </div>
+          <div class="pastel-crema rounded-3xl p-6 shadow-sm tarjeta-animada"><div class="flex items-center gap-3 mb-2"><span class="text-2xl bg-white p-2.5 rounded-2xl shadow-xs">🌄</span><h3 class="font-bold text-lg text-amber-950">Resiliencia en el Campo</h3></div><p class="text-sm text-amber-950 leading-relaxed">Prospera de manera natural sin requerir cuidados intensivos, adaptándose a las variaciones de frío, sol y sequía de los cerros y bordes de milpa de Santiago Yeche.</p></div>
+          <div class="pastel-cielo rounded-3xl p-6 shadow-sm tarjeta-animada"><div class="flex items-center gap-3 mb-2"><span class="text-2xl bg-white p-2.5 rounded-2xl shadow-xs">🏡</span><h3 class="font-bold text-lg text-sky-950">Patrimonio Familiar</h3></div><p class="text-sm text-sky-950 leading-relaxed">Las familias de Santiago Yeche reconocen el Tepozán como parte de su entorno cotidiano y lo cuidan por su utilidad tradicional y su aporte al paisaje local.</p></div>
         </div>
-
       </div>
     </section>
 
-    <!-- 2. CARACTERÍSTICAS BOTÁNICAS EN SANTIAGO YECHE -->
+    <!-- CARACTERÍSTICAS CON FOTOS REALES: HOJAS / ÁRBOL / RAMAS / TALLO -->
     <section id="caracteristicas" class="space-y-6">
       <div class="text-center max-w-3xl mx-auto space-y-2">
-        <span class="inline-block px-4 py-1 rounded-full pastel-lavanda text-purple-950 font-extrabold text-xs uppercase tracking-wider">
-          Características Botánicas
-        </span>
+        <span class="inline-block px-4 py-1 rounded-full pastel-lavanda text-purple-950 font-extrabold text-xs uppercase tracking-wider">Características Botánicas</span>
         <h2 class="text-3xl sm:text-4xl font-bold text-emerald-950">Características del Tepozán en Santiago Yeche</h2>
-        <p class="text-slate-700 text-sm sm:text-base">
-          Conoce los rasgos principales que identifican al Tepozán en nuestra comunidad:
-        </p>
+        <p class="text-slate-700 text-sm sm:text-base">Conoce los rasgos principales que identifican al Tepozán en nuestra comunidad:</p>
       </div>
-
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-
-        <!-- Tarjeta 1: Flores en espiga y hoja alargada suave -->
+        <!-- HOJAS REALES -->
         <article class="pastel-crema rounded-3xl overflow-hidden shadow-md flex flex-col tarjeta-animada">
           <div class="h-52 overflow-hidden relative bg-amber-100">
-            <img
-              src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/wAALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQAAPwA="
-              alt="Racimo de flores en espiga amarillo-blanquecinas junto a la hoja alargada de textura suave del Tepozán"
-              class="w-full h-full object-cover foto-ampliable hover:scale-105 transition duration-500"
-              onclick="abrirVisor(this, 'Flores en espiga y hoja suave del Tepozán', 'Flores pequeñas, blancas o amarillentas, en forma de espigas, junto a la hoja alargada de textura suave del Tepozán. Atraen a las abejas y mariposas.')"
-            />
-            <span class="absolute top-3 left-3 bg-white/95 text-amber-950 text-xs font-extrabold px-3 py-1.5 rounded-full shadow">
-              🌼 Flores en Espiga
-            </span>
+            <img src="https://plantid.com.mx/uploads/plants/Buddleja%20cordata%203.jpeg" alt="Hojas de Tepozán grandes, verdes por arriba y blanquecinas y suaves por abajo" class="w-full h-full object-cover foto-ampliable hover:scale-105 transition duration-500" onclick="abrirVisor(this, 'Hojas del Tepozán', 'Hojas alargadas, verdes por arriba y blanquecinas y suavecitas por abajo, con venas marcadas.')" />
+            <span class="absolute top-3 left-3 bg-white/95 text-amber-950 text-xs font-extrabold px-3 py-1.5 rounded-full shadow">🍃 Hojas Suaves</span>
           </div>
-          <div class="p-5 flex-1 space-y-2">
-            <h3 class="font-bold text-lg text-amber-950">Flores Blancas o Amarillentas</h3>
-            <p class="text-xs sm:text-sm text-amber-950 leading-relaxed">
-              <strong>Flores:</strong> Pequeñas, blancas o amarillentas, en forma de espigas, que atraen a las abejas y mariposas.
-            </p>
-          </div>
+          <div class="p-5 flex-1 space-y-2"><h3 class="font-bold text-lg text-amber-950">Hojas Alargadas y Suaves</h3><p class="text-xs sm:text-sm text-amber-950 leading-relaxed"><strong>Hojas:</strong> Alargadas, verdes por arriba y blanquecinas y suavecitas por abajo.</p></div>
         </article>
-
-        <!-- Tarjeta 2: Porte, ramas y entorno -->
+        <!-- ÁRBOL REAL -->
         <article class="pastel-menta rounded-3xl overflow-hidden shadow-md flex flex-col tarjeta-animada">
           <div class="h-52 overflow-hidden relative bg-emerald-100">
-            <img
-              src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/wAALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQAAPwA="
-              alt="Arbusto o árbol de Tepozán con sus hojas verdes y ramas en entorno natural"
-              class="w-full h-full object-cover foto-ampliable hover:scale-105 transition duration-500"
-              onclick="abrirVisor(this, 'Porte de 2 a 8 metros y entorno en Santiago Yeche', 'Puede crecer de 2 a 8 metros, como un arbusto grande o árbol pequeño, con corteza color café un poco rasposa; crece en el cerro, en las veredas, cerca de las casas y en las orillas de la milpa.')"
-            />
-            <span class="absolute top-3 left-3 bg-white/95 text-emerald-950 text-xs font-extrabold px-3 py-1.5 rounded-full shadow">
-              🌳 2 a 8 Metros
-            </span>
+            <img src="https://c1.staticflickr.com/3/2621/3852644997_3c6b4d39ae_b.jpg" alt="Arbusto o árbol de Tepozán con sus hojas verdes y ramas" class="w-full h-full object-cover foto-ampliable hover:scale-105 transition duration-500" onclick="abrirVisor(this, 'Porte de 2 a 8 metros y entorno en Santiago Yeche', 'Puede crecer de 2 a 8 metros, como un arbusto grande o árbol pequeño, con corteza color café un poco rasposa; crece en el cerro, en las veredas, cerca de las casas y en las orillas de la milpa.')" />
+            <span class="absolute top-3 left-3 bg-white/95 text-emerald-950 text-xs font-extrabold px-3 py-1.5 rounded-full shadow">🌳 2 a 8 Metros</span>
           </div>
-          <div class="p-5 flex-1 space-y-2">
-            <h3 class="font-bold text-lg text-emerald-950">Altura, Corteza y Lugar</h3>
-            <p class="text-xs sm:text-sm text-emerald-950 leading-relaxed">
-              <strong>Altura:</strong> De 2 a 8 metros (arbusto grande o árbol pequeño). <strong>Corteza:</strong> Color café, un poco rasposa. Crece en cerros, veredas, cerca de casas y orillas de la milpa.
-            </p>
-          </div>
+          <div class="p-5 flex-1 space-y-2"><h3 class="font-bold text-lg text-emerald-950">Altura, Corteza y Lugar</h3><p class="text-xs sm:text-sm text-emerald-950 leading-relaxed"><strong>Altura:</strong> De 2 a 8 metros. <strong>Corteza:</strong> Color café, un poco rasposa. Crece en cerros, veredas, cerca de casas y orillas de la milpa.</p></div>
         </article>
-
-        <!-- Tarjeta 3: Brote y hojas aterciopeladas blanquecinas -->
+        <!-- RAMAS Y FLORES REALES -->
         <article class="pastel-cielo rounded-3xl overflow-hidden shadow-md flex flex-col tarjeta-animada">
           <div class="h-52 overflow-hidden relative bg-sky-100">
-            <img
-              src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/wAALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQAAPwA="
-              alt="Brote y hojas aterciopeladas blanquecinas con inflorescencia en espiga del Tepozán"
-              class="w-full h-full object-cover foto-ampliable hover:scale-105 transition duration-500"
-              onclick="abrirVisor(this, 'Hojas alargadas verdes arriba y blanquecinas suaves abajo', 'Hojas alargadas, verdes por arriba y blanquecinas y suavecitas por abajo, acompañadas de brotes e inflorescencia en espiga.')"
-            />
-            <span class="absolute top-3 left-3 bg-white/95 text-sky-950 text-xs font-extrabold px-3 py-1.5 rounded-full shadow">
-              🍃 Hojas Suaves
-            </span>
+            <img src="https://plantid.com.mx/uploads/plants/Buddleja%20cordata%201.jpeg" alt="Ramas de Tepozán con flores pequeñas en espiga amarillentas" class="w-full h-full object-cover foto-ampliable hover:scale-105 transition duration-500" onclick="abrirVisor(this, 'Flores en espiga y ramas del Tepozán', 'Flores pequeñas, blancas o amarillentas, en forma de espigas, que atraen a las abejas y mariposas.')" />
+            <span class="absolute top-3 left-3 bg-white/95 text-sky-950 text-xs font-extrabold px-3 py-1.5 rounded-full shadow">🌼 Flores en Espiga</span>
           </div>
-          <div class="p-5 flex-1 space-y-2">
-            <h3 class="font-bold text-lg text-sky-950">Hojas Alargadas y Suaves</h3>
-            <p class="text-xs sm:text-sm text-sky-950 leading-relaxed">
-              <strong>Hojas:</strong> Alargadas, verdes por arriba y blanquecinas y suavecitas por abajo.
-            </p>
-          </div>
+          <div class="p-5 flex-1 space-y-2"><h3 class="font-bold text-lg text-sky-950">Flores Blancas o Amarillentas</h3><p class="text-xs sm:text-sm text-sky-950 leading-relaxed"><strong>Flores:</strong> Pequeñas, blancas o amarillentas, en forma de espigas, que atraen a las abejas y mariposas.</p></div>
         </article>
-
       </div>
-
-      <!-- Lista detallada de características -->
-      <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-sm border-2 border-emerald-200">
-        <ul class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm sm:text-base text-slate-700 leading-relaxed">
-          <li class="pastel-menta rounded-2xl p-3.5">
-            <strong>Nombre científico:</strong> <span class="italic">Buddleja cordata</span>
-          </li>
-          <li class="pastel-cielo rounded-2xl p-3.5">
-            <strong>Nombre común en la comunidad:</strong> Tepozán
-          </li>
-          <li class="pastel-lavanda rounded-2xl p-3.5">
-            <strong>Altura:</strong> Puede crecer de 2 a 8 metros, como un arbusto grande o árbol pequeño.
-          </li>
-          <li class="pastel-rosa rounded-2xl p-3.5">
-            <strong>Hojas:</strong> Alargadas, verdes por arriba y blanquecinas y suavecitas por abajo.
-          </li>
-          <li class="pastel-crema rounded-2xl p-3.5">
-            <strong>Flores:</strong> Pequeñas, blancas o amarillentas, en forma de espigas, que atraen a las abejas y mariposas.
-          </li>
-          <li class="pastel-menta rounded-2xl p-3.5">
-            <strong>Corteza y dónde crece:</strong> Corteza color café, un poco rasposa; en el cerro, en las veredas, cerca de las casas y en las orillas de la milpa.
-          </li>
+      <!-- TALLO -->
+      <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-sm border-2 border-emerald-200 grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+        <div class="md:col-span-4 overflow-hidden rounded-2xl h-52">
+          <img src="https://www.actaplantarum.org/forum/download/file.php?id=374160&sid=6f79298bd46ba7165f019ff5dd0969f3" alt="Tallo de Tepozán con corteza café rasposa" class="w-full h-full object-cover foto-ampliable hover:scale-105 transition duration-500" onclick="abrirVisor(this, 'Tallo y corteza del Tepozán', 'Tallo leñoso con corteza color café, un poco rasposa, que sostiene las ramas y hojas del Tepozán.')" />
+        </div>
+        <ul class="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm sm:text-base text-slate-700 leading-relaxed">
+          <li class="pastel-menta rounded-2xl p-3.5"><strong>Nombre científico:</strong> <span class="italic">Buddleja cordata</span></li>
+          <li class="pastel-cielo rounded-2xl p-3.5"><strong>Nombre común:</strong> Tepozán</li>
+          <li class="pastel-lavanda rounded-2xl p-3.5"><strong>Altura:</strong> Puede crecer de 2 a 8 metros, como un arbusto grande o árbol pequeño.</li>
+          <li class="pastel-rosa rounded-2xl p-3.5"><strong>Hojas:</strong> Alargadas, verdes por arriba y blanquecinas y suavecitas por abajo.</li>
+          <li class="pastel-crema rounded-2xl p-3.5"><strong>Flores:</strong> Pequeñas, blancas o amarillentas, en forma de espigas, que atraen a las abejas y mariposas.</li>
+          <li class="pastel-menta rounded-2xl p-3.5"><strong>Tallo / Corteza:</strong> Corteza color café, un poco rasposa; tallo leñoso que sostiene las ramas.</li>
         </ul>
       </div>
     </section>
 
-    <!-- 3. EL TEPOZÁN EN LA COMUNIDAD, VALOR ECOLÓGICO Y USO MEDICINAL -->
     <section id="comunidad-usos" class="bg-white rounded-3xl p-6 sm:p-10 shadow-md border-2 border-purple-200 space-y-6">
       <div class="text-center max-w-2xl mx-auto space-y-2">
-        <span class="inline-block px-4 py-1 rounded-full pastel-rosa text-rose-950 font-extrabold text-xs uppercase tracking-wider">
-          Comunidad, Ecología y Medicina Tradicional
-        </span>
+        <span class="inline-block px-4 py-1 rounded-full pastel-rosa text-rose-950 font-extrabold text-xs uppercase tracking-wider">Comunidad, Ecología y Medicina Tradicional</span>
         <h2 class="text-3xl sm:text-4xl font-bold text-emerald-950">El Tepozán en Santiago Yeche</h2>
-        <p class="text-slate-600 text-sm sm:text-base">
-          Selecciona cada pestaña para conocer su historia comunitaria, su valor ecológico y su uso medicinal:
-        </p>
+        <p class="text-slate-600 text-sm sm:text-base">Selecciona cada pestaña para conocer su historia comunitaria, su valor ecológico y su uso medicinal:</p>
       </div>
-
       <div class="flex flex-wrap justify-center gap-3">
-        <button type="button" onclick="cambiarPestana('pestana-medicinal', this)" class="pestana-btn activa px-5 py-3 rounded-2xl font-extrabold text-xs sm:text-sm border-2 border-emerald-300 bg-[#d8f3dc] text-emerald-950 transition cursor-pointer">
-          🌡️ Uso Medicinal: Bajar la Fiebre
-        </button>
-        <button type="button" onclick="cambiarPestana('pestana-comunidad', this)" class="pestana-btn px-5 py-3 rounded-2xl font-extrabold text-xs sm:text-sm border-2 border-sky-300 bg-[#d0ebff] text-sky-950 transition cursor-pointer">
-          👵 Sabiduría de los Abuelos
-        </button>
-        <button type="button" onclick="cambiarPestana('pestana-ecologia', this)" class="pestana-btn px-5 py-3 rounded-2xl font-extrabold text-xs sm:text-sm border-2 border-purple-300 bg-[#ede9fe] text-purple-950 transition cursor-pointer">
-          🐝 Valor Ecológico y Cuidado
-        </button>
+        <button type="button" onclick="cambiarPestana('pestana-medicinal', this)" class="pestana-btn activa px-5 py-3 rounded-2xl font-extrabold text-xs sm:text-sm border-2 border-emerald-300 bg-[#d8f3dc] text-emerald-950 transition cursor-pointer">🌡️ Uso Medicinal: Bajar la Fiebre</button>
+        <button type="button" onclick="cambiarPestana('pestana-comunidad', this)" class="pestana-btn px-5 py-3 rounded-2xl font-extrabold text-xs sm:text-sm border-2 border-sky-300 bg-[#d0ebff] text-sky-950 transition cursor-pointer">👵 Sabiduría de los Abuelos</button>
+        <button type="button" onclick="cambiarPestana('pestana-ecologia', this)" class="pestana-btn px-5 py-3 rounded-2xl font-extrabold text-xs sm:text-sm border-2 border-purple-300 bg-[#ede9fe] text-purple-950 transition cursor-pointer">🐝 Valor Ecológico y Cuidado</button>
       </div>
-
-      <!-- Pestaña 1: Uso medicinal -->
       <div id="pestana-medicinal" class="pestana-panel pastel-menta rounded-3xl p-6 sm:p-8">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-          <div class="md:col-span-8 space-y-3">
-            <h3 class="text-2xl font-bold text-emerald-950">Uso Medicinal: Para bajar la fiebre</h3>
-            <p class="text-emerald-950 leading-relaxed text-base">
-              En Santiago Yeche el Tepozán se usa principalmente para <strong>bajar la fiebre</strong>. Se usa cuando una persona tiene el cuerpo caliente por gripa o por infección, para ayudar a refrescar el cuerpo y sentirse mejor.
-            </p>
-            <p class="text-emerald-950 leading-relaxed text-base">
-              Cuando alguien tiene fiebre, sobre todo los niños, las familias buscan hojas de Tepozán para ayudar a bajarla.
-            </p>
-          </div>
-          <div class="md:col-span-4">
-            <div class="bg-white rounded-2xl p-3 border-2 border-emerald-300 shadow-xs space-y-2">
-              <div class="h-36 rounded-xl overflow-hidden bg-emerald-100">
-                <img
-                  src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/wAALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQAAPwA="
-                  alt="Brote y hojas aterciopeladas blanquecinas con inflorescencia en espiga del Tepozán"
-                  class="w-full h-full object-cover foto-ampliable hover:scale-105 transition duration-500"
-                  onclick="abrirVisor(this, 'Hojas y brotes del Tepozán para refrescar el cuerpo', 'Hojas aterciopeladas blanquecinas y brotes usados en el baño tradicional para ayudar a bajar la fiebre.')"
-                />
-              </div>
-              <p class="text-xs font-bold text-emerald-950 text-center">
-                Hojas suaves utilizadas en el baño tradicional
-              </p>
-            </div>
-          </div>
+          <div class="md:col-span-8 space-y-3"><h3 class="text-2xl font-bold text-emerald-950">Uso Medicinal: Para bajar la fiebre</h3><p class="text-emerald-950 leading-relaxed text-base">En Santiago Yeche el Tepozán se usa principalmente para <strong>bajar la fiebre</strong>. Se usa cuando una persona tiene el cuerpo caliente por gripa o por infección, para ayudar a refrescar el cuerpo y sentirse mejor.</p><p class="text-emerald-950 leading-relaxed text-base">Cuando alguien tiene fiebre, sobre todo los niños, las familias buscan hojas de Tepozán para ayudar a bajarla.</p></div>
+          <div class="md:col-span-4"><div class="bg-white rounded-2xl p-3 border-2 border-emerald-300 shadow-xs space-y-2"><div class="h-36 rounded-xl overflow-hidden bg-emerald-100"><img src="https://plantid.com.mx/uploads/plants/Buddleja%20cordata%203.jpeg" alt="Hojas de Tepozán para el baño tradicional" class="w-full h-full object-cover foto-ampliable hover:scale-105 transition duration-500" onclick="abrirVisor(this, 'Hojas y brotes del Tepozán para refrescar el cuerpo', 'Hojas aterciopeladas blanquecinas y brotes usados en el baño tradicional para ayudar a bajar la fiebre.')" /></div><p class="text-xs font-bold text-emerald-950 text-center">Hojas suaves utilizadas en el baño tradicional</p></div></div>
         </div>
       </div>
-
-      <!-- Pestaña 2: Comunidad y abuelos -->
       <div id="pestana-comunidad" class="pestana-panel hidden pastel-cielo rounded-3xl p-6 sm:p-8">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-          <div class="md:col-span-8 space-y-3">
-            <h3 class="text-2xl font-bold text-sky-950">El Tepozán en mi Comunidad</h3>
-            <p class="text-sky-950 leading-relaxed text-base">
-              En Santiago Yeche, el Tepozán forma parte de los conocimientos de nuestros abuelos y abuelas. Ellos nos enseñaron que las plantas del campo también curan y que debemos cuidarlas. Cuando alguien tiene fiebre, sobre todo los niños, las familias buscan hojas de Tepozán para ayudar a bajarla.
-            </p>
-          </div>
-          <div class="md:col-span-4">
-            <div class="bg-white rounded-2xl p-3 border-2 border-sky-300 shadow-xs space-y-2">
-              <div class="h-36 rounded-xl overflow-hidden bg-sky-100">
-                <img
-                  src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/wAALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQAAPwA="
-                  alt="Arbusto o árbol de Tepozán con sus hojas verdes y ramas en entorno natural"
-                  class="w-full h-full object-cover foto-ampliable hover:scale-105 transition duration-500"
-                  onclick="abrirVisor(this, 'Conocimiento transmitido en Santiago Yeche', 'Árbol o arbusto de Tepozán en entorno natural, parte de la memoria y el cuidado familiar en Santiago Yeche.')"
-                />
-              </div>
-              <p class="text-xs font-bold text-sky-950 text-center">
-                Saber heredado de generación en generación
-              </p>
-            </div>
-          </div>
+          <div class="md:col-span-8 space-y-3"><h3 class="text-2xl font-bold text-sky-950">El Tepozán en mi Comunidad</h3><p class="text-sky-950 leading-relaxed text-base">En Santiago Yeche, el Tepozán forma parte de los conocimientos de nuestros abuelos y abuelas. Ellos nos enseñaron que las plantas del campo también curan y que debemos cuidarlas. Cuando alguien tiene fiebre, sobre todo los niños, las familias buscan hojas de Tepozán para ayudar a bajarla.</p></div>
+          <div class="md:col-span-4"><div class="bg-white rounded-2xl p-3 border-2 border-sky-300 shadow-xs space-y-2"><div class="h-36 rounded-xl overflow-hidden bg-sky-100"><img src="https://c1.staticflickr.com/3/2621/3852644997_3c6b4d39ae_b.jpg" alt="Árbol de Tepozán en la comunidad" class="w-full h-full object-cover foto-ampliable hover:scale-105 transition duration-500" onclick="abrirVisor(this, 'Conocimiento transmitido en Santiago Yeche', 'Árbol o arbusto de Tepozán en entorno natural, parte de la memoria y el cuidado familiar en Santiago Yeche.')" /></div><p class="text-xs font-bold text-sky-950 text-center">Saber heredado de generación en generación</p></div></div>
         </div>
       </div>
-
-      <!-- Pestaña 3: Valor ecológico -->
       <div id="pestana-ecologia" class="pestana-panel hidden pastel-lavanda rounded-3xl p-6 sm:p-8">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-          <div class="md:col-span-8 space-y-3">
-            <h3 class="text-2xl font-bold text-purple-950">Protección del Suelo, Sombra y Polinizadores</h3>
-            <p class="text-purple-950 leading-relaxed text-base">
-              Además, el Tepozán ayuda al medio ambiente de la comunidad: protege el suelo del cerro, da sombra y sirve de alimento para los insectos polinizadores. Por eso es importante no cortarlo todo y dejar que siga creciendo.
-            </p>
-          </div>
-          <div class="md:col-span-4">
-            <div class="bg-white rounded-2xl p-3 border-2 border-purple-300 shadow-xs space-y-2">
-              <div class="h-36 rounded-xl overflow-hidden bg-purple-100">
-                <img
-                  src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/wAALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQAAPwA="
-                  alt="Racimo de flores en espiga amarillo-blanquecinas junto a la hoja alargada de textura suave del Tepozán"
-                  class="w-full h-full object-cover foto-ampliable hover:scale-105 transition duration-500"
-                  onclick="abrirVisor(this, 'Espigas florales y polinizadores del Tepozán', 'Racimo de flores en espiga amarillo-blanquecinas que alimentan a abejas y mariposas mientras protege el entorno.')"
-                />
-              </div>
-              <p class="text-xs font-bold text-purple-950 text-center">
-                Alimento para abejas y mariposas
-              </p>
-            </div>
-          </div>
+          <div class="md:col-span-8 space-y-3"><h3 class="text-2xl font-bold text-purple-950">Protección del Suelo, Sombra y Polinizadores</h3><p class="text-purple-950 leading-relaxed text-base">Además, el Tepozán ayuda al medio ambiente de la comunidad: protege el suelo del cerro, da sombra y sirve de alimento para los insectos polinizadores. Por eso es importante no cortarlo todo y dejar que siga creciendo.</p></div>
+          <div class="md:col-span-4"><div class="bg-white rounded-2xl p-3 border-2 border-purple-300 shadow-xs space-y-2"><div class="h-36 rounded-xl overflow-hidden bg-purple-100"><img src="https://plantid.com.mx/uploads/plants/Buddleja%20cordata%201.jpeg" alt="Flores de Tepozán para polinizadores" class="w-full h-full object-cover foto-ampliable hover:scale-105 transition duration-500" onclick="abrirVisor(this, 'Espigas florales y polinizadores del Tepozán', 'Racimo de flores en espiga amarillo-blanquecinas que alimentan a abejas y mariposas mientras protege el entorno.')" /></div><p class="text-xs font-bold text-purple-950 text-center">Alimento para abejas y mariposas</p></div></div>
         </div>
       </div>
     </section>
 
-    <!-- 4. FORMA DE PREPARACIÓN: BAÑO DE TEPOZÁN PARA LA FIEBRE (5 PASOS INTERACTIVOS) -->
     <section id="preparacion" class="bg-white rounded-3xl p-6 sm:p-10 shadow-md border-2 border-amber-200 space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-100 pb-4">
-        <div class="space-y-1">
-          <span class="inline-block px-3.5 py-1 rounded-full pastel-crema text-amber-950 font-extrabold text-xs uppercase tracking-wider">
-            Preparación Tradicional Interactiva
-          </span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-emerald-950">Forma de Preparación: Baño de Tepozán para la fiebre</h2>
-          <p class="text-xs sm:text-sm text-slate-600">
-            Haz clic en cada uno de los 5 pasos para marcarlo como completado:
-          </p>
-        </div>
-        <button
-          type="button"
-          onclick="reiniciarPasos()"
-          class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition cursor-pointer"
-        >
-          🔄 Reiniciar pasos
-        </button>
+        <div class="space-y-1"><span class="inline-block px-3.5 py-1 rounded-full pastel-crema text-amber-950 font-extrabold text-xs uppercase tracking-wider">Preparación Tradicional Interactiva</span><h2 class="text-2xl sm:text-3xl font-bold text-emerald-950">Forma de Preparación: Baño de Tepozán para la fiebre</h2><p class="text-xs sm:text-sm text-slate-600">Haz clic en cada uno de los 5 pasos para marcarlo como completado:</p></div>
+        <button type="button" onclick="reiniciarPasos()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition cursor-pointer">🔄 Reiniciar pasos</button>
       </div>
-
       <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
-        <div onclick="alternarPaso(this)" class="paso-tarjeta pastel-menta rounded-2xl p-4 cursor-pointer select-none tarjeta-animada">
-          <div class="flex items-center justify-between mb-2">
-            <span class="w-8 h-8 rounded-full bg-emerald-700 text-white font-extrabold flex items-center justify-center text-sm">1</span>
-            <span class="paso-marca text-lg" aria-hidden="true">⬜</span>
-          </div>
-          <p class="paso-texto text-xs sm:text-sm text-emerald-950 font-semibold leading-relaxed">
-            Se cortan varias ramas con hojas limpias de Tepozán.
-          </p>
-        </div>
-
-        <div onclick="alternarPaso(this)" class="paso-tarjeta pastel-crema rounded-2xl p-4 cursor-pointer select-none tarjeta-animada">
-          <div class="flex items-center justify-between mb-2">
-            <span class="w-8 h-8 rounded-full bg-amber-600 text-white font-extrabold flex items-center justify-center text-sm">2</span>
-            <span class="paso-marca text-lg" aria-hidden="true">⬜</span>
-          </div>
-          <p class="paso-texto text-xs sm:text-sm text-amber-950 font-semibold leading-relaxed">
-            Se ponen a hervir en una olla grande con suficiente agua durante 15 minutos.
-          </p>
-        </div>
-
-        <div onclick="alternarPaso(this)" class="paso-tarjeta pastel-cielo rounded-2xl p-4 cursor-pointer select-none tarjeta-animada">
-          <div class="flex items-center justify-between mb-2">
-            <span class="w-8 h-8 rounded-full bg-sky-600 text-white font-extrabold flex items-center justify-center text-sm">3</span>
-            <span class="paso-marca text-lg" aria-hidden="true">⬜</span>
-          </div>
-          <p class="paso-texto text-xs sm:text-sm text-sky-950 font-semibold leading-relaxed">
-            Se deja enfriar hasta que el agua esté tibia, no caliente.
-          </p>
-        </div>
-
-        <div onclick="alternarPaso(this)" class="paso-tarjeta pastel-lavanda rounded-2xl p-4 cursor-pointer select-none tarjeta-animada">
-          <div class="flex items-center justify-between mb-2">
-            <span class="w-8 h-8 rounded-full bg-purple-600 text-white font-extrabold flex items-center justify-center text-sm">4</span>
-            <span class="paso-marca text-lg" aria-hidden="true">⬜</span>
-          </div>
-          <p class="paso-texto text-xs sm:text-sm text-purple-950 font-semibold leading-relaxed">
-            Se cuela y con esa agua tibia se baña a la persona con fiebre o se le ponen paños mojados en la frente, brazos y piernas.
-          </p>
-        </div>
-
-        <div onclick="alternarPaso(this)" class="paso-tarjeta pastel-rosa rounded-2xl p-4 cursor-pointer select-none tarjeta-animada">
-          <div class="flex items-center justify-between mb-2">
-            <span class="w-8 h-8 rounded-full bg-rose-600 text-white font-extrabold flex items-center justify-center text-sm">5</span>
-            <span class="paso-marca text-lg" aria-hidden="true">⬜</span>
-          </div>
-          <p class="paso-texto text-xs sm:text-sm text-rose-950 font-semibold leading-relaxed">
-            Después del baño se debe secar bien, abrigarse y descansar.
-          </p>
-        </div>
+        <div onclick="alternarPaso(this)" class="paso-tarjeta pastel-menta rounded-2xl p-4 cursor-pointer select-none tarjeta-animada"><div class="flex items-center justify-between mb-2"><span class="w-8 h-8 rounded-full bg-emerald-700 text-white font-extrabold flex items-center justify-center text-sm">1</span><span class="paso-marca text-lg">⬜</span></div><p class="paso-texto text-xs sm:text-sm text-emerald-950 font-semibold leading-relaxed">Se cortan varias ramas con hojas limpias de Tepozán.</p></div>
+        <div onclick="alternarPaso(this)" class="paso-tarjeta pastel-crema rounded-2xl p-4 cursor-pointer select-none tarjeta-animada"><div class="flex items-center justify-between mb-2"><span class="w-8 h-8 rounded-full bg-amber-600 text-white font-extrabold flex items-center justify-center text-sm">2</span><span class="paso-marca text-lg">⬜</span></div><p class="paso-texto text-xs sm:text-sm text-amber-950 font-semibold leading-relaxed">Se ponen a hervir en una olla grande con suficiente agua durante 15 minutos.</p></div>
+        <div onclick="alternarPaso(this)" class="paso-tarjeta pastel-cielo rounded-2xl p-4 cursor-pointer select-none tarjeta-animada"><div class="flex items-center justify-between mb-2"><span class="w-8 h-8 rounded-full bg-sky-600 text-white font-extrabold flex items-center justify-center text-sm">3</span><span class="paso-marca text-lg">⬜</span></div><p class="paso-texto text-xs sm:text-sm text-sky-950 font-semibold leading-relaxed">Se deja enfriar hasta que el agua esté tibia, no caliente.</p></div>
+        <div onclick="alternarPaso(this)" class="paso-tarjeta pastel-lavanda rounded-2xl p-4 cursor-pointer select-none tarjeta-animada"><div class="flex items-center justify-between mb-2"><span class="w-8 h-8 rounded-full bg-purple-600 text-white font-extrabold flex items-center justify-center text-sm">4</span><span class="paso-marca text-lg">⬜</span></div><p class="paso-texto text-xs sm:text-sm text-purple-950 font-semibold leading-relaxed">Se cuela y con esa agua tibia se baña a la persona con fiebre o se le ponen paños mojados en la frente, brazos y piernas.</p></div>
+        <div onclick="alternarPaso(this)" class="paso-tarjeta pastel-rosa rounded-2xl p-4 cursor-pointer select-none tarjeta-animada"><div class="flex items-center justify-between mb-2"><span class="w-8 h-8 rounded-full bg-rose-600 text-white font-extrabold flex items-center justify-center text-sm">5</span><span class="paso-marca text-lg">⬜</span></div><p class="paso-texto text-xs sm:text-sm text-rose-950 font-semibold leading-relaxed">Después del baño se debe secar bien, abrigarse y descansar.</p></div>
       </div>
     </section>
 
-    <!-- 5. GALERÍA VISUAL CON LAS 3 FOTOGRAFÍAS REALES ADJUNTAS -->
+    <!-- GALERÍA CON FOTOS REALES -->
     <section id="galeria" class="bg-white rounded-3xl p-6 sm:p-10 shadow-md border-2 border-rose-200 space-y-6">
       <div class="text-center max-w-2xl mx-auto space-y-2">
-        <span class="inline-block px-4 py-1 rounded-full pastel-rosa text-rose-950 font-extrabold text-xs uppercase tracking-wider">
-          Galería Fotográfica Real
-        </span>
+        <span class="inline-block px-4 py-1 rounded-full pastel-rosa text-rose-950 font-extrabold text-xs uppercase tracking-wider">Galería Fotográfica Real</span>
         <h2 class="text-3xl sm:text-4xl font-bold text-emerald-950">Fotografías del Tepozán</h2>
-        <p class="text-slate-600 text-sm sm:text-base">
-          Haz clic en cualquiera de las fotografías reales para verla en tamaño ampliado con su descripción:
-        </p>
+        <p class="text-slate-600 text-sm sm:text-base">Haz clic en cualquiera de las fotografías reales para verla en tamaño ampliado:</p>
       </div>
-
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-
-        <!-- Foto 1: Racimo de flores en espiga amarillo-blanquecinas junto a hoja suave -->
-        <figure class="pastel-crema rounded-3xl overflow-hidden shadow-sm tarjeta-animada flex flex-col">
-          <div class="h-56 overflow-hidden bg-amber-100">
-            <img
-              src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/wAALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQAAPwA="
-              alt="Racimo de flores en espiga amarillo-blanquecinas junto a la hoja alargada de textura suave del Tepozán"
-              class="w-full h-full object-cover foto-ampliable hover:scale-105 transition duration-500"
-              onclick="abrirVisor(this, 'Flores en espiga y hoja suave del Tepozán', 'Racimo de flores en espiga amarillo-blanquecinas junto a la hoja alargada de textura suave del Tepozán (Buddleja cordata).')"
-            />
-          </div>
-          <figcaption class="p-4 text-xs sm:text-sm font-semibold text-amber-950 leading-snug">
-            Racimo de flores en espiga amarillo-blanquecinas junto a la hoja alargada de textura suave del Tepozán.
-          </figcaption>
-        </figure>
-
-        <!-- Foto 2: Arbusto o árbol de Tepozán con hojas verdes y ramas -->
-        <figure class="pastel-menta rounded-3xl overflow-hidden shadow-sm tarjeta-animada flex flex-col">
-          <div class="h-56 overflow-hidden bg-emerald-100">
-            <img
-              src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/wAALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQAAPwA="
-              alt="Arbusto o árbol de Tepozán con sus hojas verdes y ramas en entorno natural"
-              class="w-full h-full object-cover foto-ampliable hover:scale-105 transition duration-500"
-              onclick="abrirVisor(this, 'Árbol o arbusto de Tepozán en su entorno', 'Arbusto o árbol de Tepozán con sus hojas verdes y ramas en entorno natural, resistente al frío, al sol y a la sequía.')"
-            />
-          </div>
-          <figcaption class="p-4 text-xs sm:text-sm font-semibold text-emerald-950 leading-snug">
-            Arbusto o árbol de Tepozán con sus hojas verdes y ramas en entorno natural.
-          </figcaption>
-        </figure>
-
-        <!-- Foto 3: Brote y hojas aterciopeladas blanquecinas con inflorescencia en espiga -->
-        <figure class="pastel-cielo rounded-3xl overflow-hidden shadow-sm tarjeta-animada flex flex-col">
-          <div class="h-56 overflow-hidden bg-sky-100">
-            <img
-              src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/wAALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQAAPwA="
-              alt="Brote y hojas aterciopeladas blanquecinas con inflorescencia en espiga del Tepozán"
-              class="w-full h-full object-cover foto-ampliable hover:scale-105 transition duration-500"
-              onclick="abrirVisor(this, 'Brote y hojas aterciopeladas blanquecinas en espiga', 'Brote y hojas aterciopeladas blanquecinas con inflorescencia en espiga del Tepozán (Buddleja cordata).')"
-            />
-          </div>
-          <figcaption class="p-4 text-xs sm:text-sm font-semibold text-sky-950 leading-snug">
-            Brote y hojas aterciopeladas blanquecinas con inflorescencia en espiga del Tepozán.
-          </figcaption>
-        </figure>
-
+        <figure class="pastel-crema rounded-3xl overflow-hidden shadow-sm tarjeta-animada flex flex-col"><div class="h-56 overflow-hidden bg-amber-100"><img src="https://plantid.com.mx/uploads/plants/Buddleja%20cordata%203.jpeg" alt="Hojas de Tepozán" class="w-full h-full object-cover foto-ampliable hover:scale-105 transition duration-500" onclick="abrirVisor(this, 'Hojas del Tepozán', 'Hojas alargadas, verdes por arriba y blanquecinas y suaves por abajo.')" /></div><figcaption class="p-4 text-xs sm:text-sm font-semibold text-amber-950 leading-snug">Hojas alargadas, verdes por arriba y blanquecinas y suaves por abajo.</figcaption></figure>
+        <figure class="pastel-menta rounded-3xl overflow-hidden shadow-sm tarjeta-animada flex flex-col"><div class="h-56 overflow-hidden bg-emerald-100"><img src="https://inaturalist-open-data.s3.amazonaws.com/photos/345036200/original.jpg" alt="Árbol de Tepozán" class="w-full h-full object-cover foto-ampliable hover:scale-105 transition duration-500" onclick="abrirVisor(this, 'Árbol de Tepozán', 'Arbusto o árbol de Tepozán de 2 a 8 metros en entorno natural.')" /></div><figcaption class="p-4 text-xs sm:text-sm font-semibold text-emerald-950 leading-snug">Árbol de Tepozán de 2 a 8 metros en su entorno natural.</figcaption></figure>
+        <figure class="pastel-cielo rounded-3xl overflow-hidden shadow-sm tarjeta-animada flex flex-col"><div class="h-56 overflow-hidden bg-sky-100"><img src="https://plantid.com.mx/uploads/plants/Buddleja%20cordata%201.jpeg" alt="Ramas y flores de Tepozán" class="w-full h-full object-cover foto-ampliable hover:scale-105 transition duration-500" onclick="abrirVisor(this, 'Ramas y flores del Tepozán', 'Ramas con flores pequeñas en espiga, blancas o amarillentas.')" /></div><figcaption class="p-4 text-xs sm:text-sm font-semibold text-sky-950 leading-snug">Ramas con flores pequeñas en espiga, blancas o amarillentas.</figcaption></figure>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <figure class="pastel-lavanda rounded-3xl overflow-hidden shadow-sm tarjeta-animada flex flex-col"><div class="h-56 overflow-hidden bg-purple-100"><img src="https://www.actaplantarum.org/forum/download/file.php?id=374160&sid=6f79298bd46ba7165f019ff5dd0969f3" alt="Tallo de Tepozán" class="w-full h-full object-cover foto-ampliable hover:scale-105 transition duration-500" onclick="abrirVisor(this, 'Tallo del Tepozán', 'Tallo leñoso con corteza café, un poco rasposa.')" /></div><figcaption class="p-4 text-xs sm:text-sm font-semibold text-purple-950 leading-snug">Tallo leñoso con corteza color café, un poco rasposa.</figcaption></figure>
+        <figure class="pastel-rosa rounded-3xl overflow-hidden shadow-sm tarjeta-animada flex flex-col"><div class="h-56 overflow-hidden bg-rose-100"><img src="https://www.backyardnature.net/q/budd2d.jpg" alt="Rama de Tepozán sostenida en la mano" class="w-full h-full object-cover foto-ampliable hover:scale-105 transition duration-500" onclick="abrirVisor(this, 'Rama de Tepozán', 'Rama con hojas grandes y tallo blanquecino y suave, lista para preparar el baño.')" /></div><figcaption class="p-4 text-xs sm:text-sm font-semibold text-rose-950 leading-snug">Rama con hojas grandes y tallo blanquecino, lista para preparar el baño.</figcaption></figure>
       </div>
     </section>
 
-    <!-- 6. PRECAUCIÓN MÉDICA Y FRASE TRADICIONAL DE LOS ABUELOS -->
+    <!-- PRODUCTO -->
+    <section id="producto" class="bg-white rounded-3xl p-6 sm:p-10 shadow-md border-2 border-emerald-200 space-y-6">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="inline-block px-4 py-1 rounded-full pastel-menta text-emerald-950 font-extrabold text-xs uppercase tracking-wider">Nuestro Producto</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-emerald-950">Baño Herbal de Tepozán</h2>
+        <p class="text-slate-600 text-sm sm:text-base">Auxiliar para refrescar el cuerpo en caso de fiebre. Solo uso externo. Propuesta escolar sin registro sanitario.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-sm leading-relaxed">
+        <div class="pastel-menta rounded-2xl p-5"><h3 class="font-bold text-emerald-950 mb-2">Modo de uso</h3><p>Diluir 100 a 150 ml en agua tibia para baño. Aplicar con paños en frente, brazos y piernas o agregar al agua del baño. Usar 1 vez al día.</p></div>
+        <div class="pastel-crema rounded-2xl p-5"><h3 class="font-bold text-amber-950 mb-2">Cómo se hace</h3><p>Se hierven 75 g de hojas en 600 ml de agua 15 min, se reposa 30 min, se cuela 2 veces y se envasa en botella de 500 ml cuando ya está frío.</p></div>
+        <div class="pastel-rosa rounded-2xl p-5"><h3 class="font-bold text-rose-950 mb-2">Advertencias</h3><p>Solo uso externo. No ingerir. No aplicar en heridas abiertas. Suspender si hay irritación. Si la fiebre es alta o dura más de 2 días, acudir al centro de salud.</p></div>
+      </div>
+    </section>
+
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
       <div class="lg:col-span-6 pastel-crema rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col justify-between space-y-4">
-        <div class="space-y-3">
-          <span class="inline-block bg-amber-300/80 text-amber-950 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase">
-            ⚠️ Precaución Médica
-          </span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-amber-950">Precaución</h2>
-          <p class="text-amber-950 leading-relaxed text-base">
-            Es un remedio tradicional de la comunidad, no sustituye la atención médica. Si la fiebre es muy alta, dura más de 2 días o la persona se siente muy mal, se debe acudir al centro de salud.
-          </p>
-        </div>
-        <p class="text-xs font-bold text-amber-950 pt-3 border-t border-amber-400/50">
-          Ante síntomas graves o persistentes, acude siempre a valoración médica profesional.
-        </p>
+        <div class="space-y-3"><span class="inline-block bg-amber-300/80 text-amber-950 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase">⚠️ Precaución Médica</span><h2 class="text-2xl sm:text-3xl font-bold text-amber-950">Precaución</h2><p class="text-amber-950 leading-relaxed text-base">Es un remedio tradicional de la comunidad, no sustituye la atención médica. Si la fiebre es muy alta, dura más de 2 días o la persona se siente muy mal, se debe acudir al centro de salud.</p></div>
+        <p class="text-xs font-bold text-amber-950 pt-3 border-t border-amber-400/50">Ante síntomas graves o persistentes, acude siempre a valoración médica profesional.</p>
       </div>
-
-      <div class="lg:col-span-6 pastel-menta rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col justify-center text-center space-y-3">
-        <div class="text-3xl" aria-hidden="true">🌿💚</div>
-        <blockquote class="font-display text-xl sm:text-2xl font-bold text-emerald-950 leading-snug">
-          "Las plantas de nuestra comunidad son la medicina de nuestros abuelos, cuidémoslas y usémoslas con respeto y sabiduría."
-        </blockquote>
-        <p class="text-xs sm:text-sm font-extrabold text-emerald-800 uppercase tracking-wide">
-          Santiago Yeche, Jocotitlán, Estado de México
-        </p>
-      </div>
+      <div class="lg:col-span-6 pastel-menta rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col justify-center text-center space-y-3"><div class="text-3xl">🌿💚</div><blockquote class="font-display text-xl sm:text-2xl font-bold text-emerald-950 leading-snug">"Las plantas de nuestra comunidad son la medicina de nuestros abuelos, cuidémoslas y usémoslas con respeto y sabiduría."</blockquote><p class="text-xs sm:text-sm font-extrabold text-emerald-800 uppercase tracking-wide">Santiago Yeche, Jocotitlán, Estado de México</p></div>
     </section>
-
   </main>
 
-  <!-- Pie de página -->
   <footer class="bg-emerald-900 text-emerald-50 py-8 px-4 mt-10 border-t-4 border-emerald-400">
-    <div class="max-w-6xl mx-auto text-center space-y-2">
-      <p class="font-display font-bold text-base sm:text-lg">
-        Proyecto Escolar - Planta Medicinal Endémica de Santiago Yeche: Tepozán
-      </p>
-      <p class="text-xs sm:text-sm text-emerald-200">
-        <i>Buddleja cordata</i> · Jocotitlán, Estado de México · Hecho con HTML, CSS y JavaScript
-      </p>
-    </div>
+    <div class="max-w-6xl mx-auto text-center space-y-2"><p class="font-display font-bold text-base sm:text-lg">Proyecto Escolar - Planta Medicinal Endémica de Santiago Yeche: Tepozán</p><p class="text-xs sm:text-sm text-emerald-200"><i>Buddleja cordata</i> · Jocotitlán, Estado de México · Hecho con HTML, CSS y JavaScript</p></div>
   </footer>
 
-  <!-- Visor modal para ver cualquier fotografía en grande -->
-  <div
-    id="visor-modal"
-    class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-xs p-4 flex items-center justify-center"
-    onclick="cerrarVisorFondo(event)"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="visor-titulo"
-  >
+  <div id="visor-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-xs p-4 flex items-center justify-center" onclick="cerrarVisorFondo(event)" role="dialog" aria-modal="true" aria-labelledby="visor-titulo">
     <div class="bg-white max-w-2xl w-full rounded-3xl overflow-hidden shadow-2xl border-2 border-emerald-200">
-      <div class="flex items-center justify-between px-5 py-3.5 bg-emerald-50 border-b border-emerald-200">
-        <h3 id="visor-titulo" class="font-bold text-base sm:text-lg text-emerald-950">Fotografía del Tepozán</h3>
-        <button
-          type="button"
-          onclick="cerrarVisor()"
-          class="px-3 py-1 rounded-full bg-white hover:bg-emerald-100 text-emerald-950 font-extrabold text-xs border border-emerald-300 transition cursor-pointer"
-        >
-          ✕ Cerrar
-        </button>
-      </div>
-      <div class="bg-slate-900 flex items-center justify-center max-h-[65vh] overflow-hidden">
-        <img id="visor-imagen" src="" alt="" class="w-full max-h-[65vh] object-contain" />
-      </div>
-      <div class="p-5 bg-white">
-        <p id="visor-descripcion" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
-      </div>
+      <div class="flex items-center justify-between px-5 py-3.5 bg-emerald-50 border-b border-emerald-200"><h3 id="visor-titulo" class="font-bold text-base sm:text-lg text-emerald-950">Fotografía del Tepozán</h3><button type="button" onclick="cerrarVisor()" class="px-3 py-1 rounded-full bg-white hover:bg-emerald-100 text-emerald-950 font-extrabold text-xs border border-emerald-300 transition cursor-pointer">✕ Cerrar</button></div>
+      <div class="bg-slate-900 flex items-center justify-center max-h-[65vh] overflow-hidden"><img id="visor-imagen" src="" alt="" class="w-full max-h-[65vh] object-contain" /></div>
+      <div class="p-5 bg-white"><p id="visor-descripcion" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p></div>
     </div>
   </div>
 
-  <!-- Notificación flotante -->
-  <div
-    id="notificacion-toast"
-    class="fixed bottom-5 right-5 z-50 hidden translate-y-4 opacity-0 transition-all duration-300 bg-emerald-900 text-white px-4 py-3 rounded-2xl shadow-lg border border-emerald-400 text-xs sm:text-sm font-bold"
-  >
-    <span id="notificacion-texto"></span>
-  </div>
+  <div id="notificacion-toast" class="fixed bottom-5 right-5 z-50 hidden translate-y-4 opacity-0 transition-all duration-300 bg-emerald-900 text-white px-4 py-3 rounded-2xl shadow-lg border border-emerald-400 text-xs sm:text-sm font-bold"><span id="notificacion-texto"></span></div>
 
   <script>
-    /**
-     * Cambia la pestaña activa en la sección de usos, comunidad y ecología.
-     */
     function cambiarPestana(panelId, boton) {
-      document.querySelectorAll(".pestana-panel").forEach(function (panel) {
-        panel.classList.add("hidden");
-      });
-      document.querySelectorAll(".pestana-btn").forEach(function (btn) {
-        btn.classList.remove("activa");
-      });
-
+      document.querySelectorAll(".pestana-panel").forEach(function (panel) { panel.classList.add("hidden"); });
+      document.querySelectorAll(".pestana-btn").forEach(function (btn) { btn.classList.remove("activa"); });
       const panelSeleccionado = document.getElementById(panelId);
-      if (panelSeleccionado) {
-        panelSeleccionado.classList.remove("hidden");
-      }
-      if (boton) {
-        boton.classList.add("activa");
-      }
+      if (panelSeleccionado) { panelSeleccionado.classList.remove("hidden"); }
+      if (boton) { boton.classList.add("activa"); }
     }
-
-    /**
-     * Marca o desmarca un paso de preparación en la receta del baño de Tepozán.
-     */
     function alternarPaso(tarjeta) {
       tarjeta.classList.toggle("completado");
       const marca = tarjeta.querySelector(".paso-marca");
-      if (marca) {
-        marca.textContent = tarjeta.classList.contains("completado") ? "✅" : "⬜";
-      }
+      if (marca) { marca.textContent = tarjeta.classList.contains("completado") ? "✅" : "⬜"; }
     }
-
-    /**
-     * Reinicia todos los pasos de preparación a su estado inicial.
-     */
     function reiniciarPasos() {
       document.querySelectorAll(".paso-tarjeta").forEach(function (tarjeta) {
         tarjeta.classList.remove("completado");
         const marca = tarjeta.querySelector(".paso-marca");
-        if (marca) {
-          marca.textContent = "⬜";
-        }
+        if (marca) { marca.textContent = "⬜"; }
       });
       mostrarNotificacion("Pasos reiniciados");
     }
-
-    /**
-     * Abre el visor modal mostrando la fotografía seleccionada en grande.
-     */
     function abrirVisor(imgElemento, titulo, descripcion) {
       const modal = document.getElementById("visor-modal");
       const visorImg = document.getElementById("visor-imagen");
       const visorTitulo = document.getElementById("visor-titulo");
       const visorDesc = document.getElementById("visor-descripcion");
       if (!modal || !visorImg || !imgElemento) return;
-
       visorImg.src = imgElemento.src;
       visorImg.alt = imgElemento.alt || titulo;
       visorTitulo.textContent = titulo;
       visorDesc.textContent = descripcion;
-
       modal.classList.remove("hidden");
       document.body.style.overflow = "hidden";
     }
-
-    /**
-     * Cierra el visor modal.
-     */
     function cerrarVisor() {
       const modal = document.getElementById("visor-modal");
       if (!modal) return;
       modal.classList.add("hidden");
       document.body.style.overflow = "";
     }
-
-    /**
-     * Cierra el visor modal si el usuario hace clic fuera del cuadro blanco.
-     */
     function cerrarVisorFondo(evento) {
-      if (evento.target && evento.target.id === "visor-modal") {
-        cerrarVisor();
-      }
+      if (evento.target && evento.target.id === "visor-modal") { cerrarVisor(); }
     }
-
-    document.addEventListener("keydown", function (evento) {
-      if (evento.key === "Escape") {
-        cerrarVisor();
-      }
-    });
-
-    /**
-     * Copia el código HTML completo de la página al portapapeles.
-     */
+    document.addEventListener("keydown", function (evento) { if (evento.key === "Escape") { cerrarVisor(); } });
     function copiarCodigoHTML() {
       const codigoCompleto = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
       const areaTemporal = document.createElement("textarea");
@@ -764,840 +298,21 @@
       areaTemporal.style.left = "-9999px";
       document.body.appendChild(areaTemporal);
       areaTemporal.select();
-
-      try {
-        document.execCommand("copy");
-        mostrarNotificacion("¡Código HTML completo copiado!");
-      } catch (error) {
-        mostrarNotificacion("No se pudo copiar el código automáticamente.");
-      }
-
+      try { document.execCommand("copy"); mostrarNotificacion("¡Código HTML completo copiado!"); } catch (error) { mostrarNotificacion("No se pudo copiar el código automáticamente."); }
       document.body.removeChild(areaTemporal);
     }
-
-    /**
-     * Muestra una notificación breve en la esquina inferior derecha.
-     */
     function mostrarNotificacion(mensaje) {
       const toast = document.getElementById("notificacion-toast");
       const texto = document.getElementById("notificacion-texto");
       if (!toast || !texto) return;
-
       texto.textContent = mensaje;
       toast.classList.remove("hidden");
-      requestAnimationFrame(function () {
-        toast.classList.remove("translate-y-4", "opacity-0");
-      });
-
+      requestAnimationFrame(function () { toast.classList.remove("translate-y-4", "opacity-0"); });
       setTimeout(function () {
         toast.classList.add("translate-y-4", "opacity-0");
-        setTimeout(function () {
-          toast.classList.add("hidden");
-        }, 300);
+        setTimeout(function () { toast.classList.add("hidden"); }, 300);
       }, 2600);
     }
   </script>
 </body>
 </html>
-``````html
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tepozán - Planta Medicinal Endémica de Santiago Yeche</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
-
-  <style>
-    /* Tipografía base y fondo pastel suave */
-    body {
-      font-family: 'Nunito', sans-serif;
-      background-color: #fcfaf7;
-      color: #22352c;
-      scroll-behavior: smooth;
-    }
-
-    h1, h2, h3, h4, .font-display {
-      font-family: 'Quicksand', sans-serif;
-    }
-
-    /* Fondo punteado en tonos verde menta pastel */
-    .fondo-pasteles {
-      background-image: radial-gradient(#b7e4c7 1.4px, transparent 1.4px);
-      background-size: 22px 22px;
-    }
-
-    /* Degradado luminoso del encabezado principal */
-    .encabezado-pastel {
-      background: linear-gradient(135deg, #d8f3dc 0%, #d0ebff 48%, #f3e8ff 100%);
-    }
-
-    /* Tokens de colores pasteles */
-    .pastel-menta {
-      background-color: #d8f3dc;
-      border: 2px solid #95d5b2;
-    }
-
-    .pastel-cielo {
-      background-color: #d0ebff;
-      border: 2px solid #90cdf4;
-    }
-
-    .pastel-lavanda {
-      background-color: #ede9fe;
-      border: 2px solid #c4b5fd;
-    }
-
-    .pastel-rosa {
-      background-color: #ffe5ec;
-      border: 2px solid #ffb3c6;
-    }
-
-    .pastel-crema {
-      background-color: #fff3cd;
-      border: 2px solid #ffd166;
-    }
-
-    /* Elevación suave en tarjetas interactivas */
-    .tarjeta-animada {
-      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
-    }
-
-    .tarjeta-animada:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 24px rgba(34, 53, 44, 0.12);
-    }
-
-    /* Pestaña activa */
-    .pestana-btn.activa {
-      background-color: #2d6a4f;
-      color: #ffffff;
-      border-color: #1b4332;
-      box-shadow: 0 4px 12px rgba(45, 106, 79, 0.28);
-    }
-
-    /* Paso completado en la receta tradicional */
-    .paso-tarjeta.completado {
-      opacity: 0.78;
-      border-style: dashed;
-    }
-
-    .paso-tarjeta.completado .paso-texto {
-      text-decoration: line-through;
-    }
-
-    /* Cursor de lupa para imágenes ampliables */
-    .foto-ampliable {
-      cursor: zoom-in;
-    }
-  </style>
-</head>
-<body class="fondo-pasteles antialiased selection:bg-emerald-200 selection:text-emerald-950">
-
-  <!-- Barra de navegación superior -->
-  <nav class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b-2 border-emerald-200 shadow-xs">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5">
-        <span class="text-2xl" aria-hidden="true">🌿</span>
-        <div>
-          <span class="font-display font-bold text-lg text-emerald-950 block leading-none">Tepozán</span>
-          <span class="text-xs font-bold text-emerald-800">Santiago Yeche · Jocotitlán, Edo. Méx.</span>
-        </div>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-bold">
-        <a href="#que-es" class="px-3 py-1.5 rounded-full hover:bg-emerald-100 text-emerald-950 transition">¿Qué es?</a>
-        <a href="#caracteristicas" class="px-3 py-1.5 rounded-full hover:bg-sky-100 text-sky-950 transition">Características</a>
-        <a href="#comunidad-usos" class="px-3 py-1.5 rounded-full hover:bg-purple-100 text-purple-950 transition">Usos y Comunidad</a>
-        <a href="#preparacion" class="px-3 py-1.5 rounded-full hover:bg-amber-100 text-amber-950 transition">Preparación</a>
-        <a href="#galeria" class="px-3 py-1.5 rounded-full hover:bg-rose-100 text-rose-950 transition">Galería</a>
-        <button
-          type="button"
-          onclick="copiarCodigoHTML()"
-          class="px-3.5 py-1.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm transition cursor-pointer"
-        >
-          📋 Copiar HTML
-        </button>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Encabezado y tarjeta principal con foto real y datos rápidos -->
-  <header class="encabezado-pastel border-b-2 border-emerald-200 py-9 px-4">
-    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-
-      <!-- Columna izquierda: título, introducción y recuadros rápidos -->
-      <div class="lg:col-span-7 space-y-5">
-        <div class="inline-flex flex-wrap items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-emerald-300 shadow-xs">
-          <span class="text-sm" aria-hidden="true">🇲🇽</span>
-          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-950">
-            Planta Medicinal Endémica · Santiago Yeche, Jocotitlán
-          </span>
-        </div>
-
-        <div class="space-y-2">
-          <h1 class="text-4xl sm:text-5xl font-bold text-emerald-950 tracking-tight">
-            Tepozán <span class="text-emerald-800 italic font-semibold text-2xl sm:text-3xl">(Buddleja cordata)</span>
-          </h1>
-          <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
-            Conoce el <strong>Tepozán</strong>, planta endémica de México que crece de forma natural en los cerros, orillas de los caminos, terrenos y milpas de <strong>Santiago Yeche, Jocotitlán, Estado de México</strong>, y que forma parte del saber tradicional de nuestras familias.
-          </p>
-        </div>
-
-        <!-- Datos rápidos en colores pasteles -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
-          <div class="pastel-menta rounded-2xl p-3.5 tarjeta-animada">
-            <span class="text-xs font-extrabold uppercase text-emerald-900 block">Especie</span>
-            <p class="text-sm font-bold text-emerald-950 italic mt-0.5">Buddleja cordata</p>
-          </div>
-          <div class="pastel-cielo rounded-2xl p-3.5 tarjeta-animada">
-            <span class="text-xs font-extrabold uppercase text-sky-900 block">Altura</span>
-            <p class="text-sm font-bold text-sky-950 mt-0.5">2 a 8 metros</p>
-          </div>
-          <div class="pastel-lavanda rounded-2xl p-3.5 tarjeta-animada">
-            <span class="text-xs font-extrabold uppercase text-purple-900 block">Resistencia</span>
-            <p class="text-sm font-bold text-purple-950 mt-0.5">Frío, sol y sequía</p>
-          </div>
-          <div class="pastel-rosa rounded-2xl p-3.5 tarjeta-animada">
-            <span class="text-xs font-extrabold uppercase text-rose-900 block">Uso principal</span>
-            <p class="text-sm font-bold text-rose-950 mt-0.5">Bajar la fiebre</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Columna derecha: tarjeta principal con foto real del Tepozán -->
-      <div class="lg:col-span-5">
-        <div class="bg-white p-4 rounded-3xl shadow-xl border-2 border-emerald-300 space-y-3 tarjeta-animada">
-          <div class="relative overflow-hidden rounded-2xl aspect-[4/3] bg-emerald-100">
-            <img
-              src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/wAALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQAAPwA="
-              alt="Arbusto y árbol de Tepozán con hojas verdes y ramas en entorno natural"
-              class="w-full h-full object-cover foto-ampliable hover:scale-105 transition duration-500"
-              onclick="abrirVisor(this, 'Tepozán en su entorno natural (Buddleja cordata)', 'Arbusto grande o árbol pequeño de 2 a 8 metros con hojas verdes y ramas en su entorno natural en Santiago Yeche, Jocotitlán, Estado de México.')"
-            />
-            <span class="absolute top-3 left-3 bg-white/95 text-emerald-950 text-xs font-extrabold px-3 py-1.5 rounded-full shadow border border-emerald-200">
-              🔍 Toca para ampliar · Tepozán real
-            </span>
-          </div>
-          <p class="text-xs sm:text-sm text-slate-700 leading-snug px-1">
-            <strong>Tepozán en Santiago Yeche:</strong> Planta endémica de México que crece en cerros, veredas, cerca de las casas y en las orillas de las milpas.
-          </p>
-        </div>
-      </div>
-
-    </div>
-  </header>
-
-  <!-- CONTENIDO PRINCIPAL -->
-  <main class="max-w-6xl mx-auto px-4 py-10 space-y-14">
-
-    <!-- 1. ¿QUÉ ES EL TEPOZÁN? -->
-    <section id="que-es" class="bg-white rounded-3xl p-6 sm:p-10 shadow-md border-2 border-emerald-200 space-y-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-
-        <div class="lg:col-span-7 space-y-4">
-          <span class="inline-block px-4 py-1 rounded-full pastel-menta text-emerald-950 font-extrabold text-xs uppercase tracking-wider">
-            Endémica de México
-          </span>
-          <h2 class="text-3xl sm:text-4xl font-bold text-emerald-950">¿Qué es el Tepozán?</h2>
-          <p class="text-slate-700 leading-relaxed text-base sm:text-lg">
-            El <strong>Tepozán</strong> es una planta endémica de México, es decir, que nace y crece de forma natural en nuestro país y no se encuentra en otras partes del mundo. En nuestra comunidad de <strong>Santiago Yeche</strong>, Jocotitlán, Estado de México, es una planta muy conocida y valorada por las familias.
-          </p>
-          <p class="text-slate-700 leading-relaxed text-base sm:text-lg">
-            Crece en los cerros, en las orillas de los caminos, en los terrenos y cerca de las milpas. No necesita muchos cuidados, resiste el frío, el sol y la sequía, por eso se da muy bien en nuestra comunidad.
-          </p>
-        </div>
-
-        <div class="lg:col-span-5 space-y-4">
-          <div class="pastel-crema rounded-3xl p-6 shadow-sm tarjeta-animada">
-            <div class="flex items-center gap-3 mb-2">
-              <span class="text-2xl bg-white p-2.5 rounded-2xl shadow-xs" aria-hidden="true">🌄</span>
-              <h3 class="font-bold text-lg text-amber-950">Resiliencia en el Campo</h3>
-            </div>
-            <p class="text-sm text-amber-950 leading-relaxed">
-              Prospera de manera natural sin requerir cuidados intensivos, adaptándose a las variaciones de frío, sol y sequía de los cerros y bordes de milpa de Santiago Yeche.
-            </p>
-          </div>
-
-          <div class="pastel-cielo rounded-3xl p-6 shadow-sm tarjeta-animada">
-            <div class="flex items-center gap-3 mb-2">
-              <span class="text-2xl bg-white p-2.5 rounded-2xl shadow-xs" aria-hidden="true">🏡</span>
-              <h3 class="font-bold text-lg text-sky-950">Patrimonio Familiar</h3>
-            </div>
-            <p class="text-sm text-sky-950 leading-relaxed">
-              Las familias de Santiago Yeche reconocen el Tepozán como parte de su entorno cotidiano y lo cuidan por su utilidad tradicional y su aporte al paisaje local.
-            </p>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- 2. CARACTERÍSTICAS BOTÁNICAS EN SANTIAGO YECHE -->
-    <section id="caracteristicas" class="space-y-6">
-      <div class="text-center max-w-3xl mx-auto space-y-2">
-        <span class="inline-block px-4 py-1 rounded-full pastel-lavanda text-purple-950 font-extrabold text-xs uppercase tracking-wider">
-          Características Botánicas
-        </span>
-        <h2 class="text-3xl sm:text-4xl font-bold text-emerald-950">Características del Tepozán en Santiago Yeche</h2>
-        <p class="text-slate-700 text-sm sm:text-base">
-          Conoce los rasgos principales que identifican al Tepozán en nuestra comunidad:
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-
-        <!-- Tarjeta 1: Flores en espiga y hoja alargada suave -->
-        <article class="pastel-crema rounded-3xl overflow-hidden shadow-md flex flex-col tarjeta-animada">
-          <div class="h-52 overflow-hidden relative bg-amber-100">
-            <img
-              src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/wAALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQAAPwA="
-              alt="Racimo de flores en espiga amarillo-blanquecinas junto a la hoja alargada de textura suave del Tepozán"
-              class="w-full h-full object-cover foto-ampliable hover:scale-105 transition duration-500"
-              onclick="abrirVisor(this, 'Flores en espiga y hoja suave del Tepozán', 'Flores pequeñas, blancas o amarillentas, en forma de espigas, junto a la hoja alargada de textura suave del Tepozán. Atraen a las abejas y mariposas.')"
-            />
-            <span class="absolute top-3 left-3 bg-white/95 text-amber-950 text-xs font-extrabold px-3 py-1.5 rounded-full shadow">
-              🌼 Flores en Espiga
-            </span>
-          </div>
-          <div class="p-5 flex-1 space-y-2">
-            <h3 class="font-bold text-lg text-amber-950">Flores Blancas o Amarillentas</h3>
-            <p class="text-xs sm:text-sm text-amber-950 leading-relaxed">
-              <strong>Flores:</strong> Pequeñas, blancas o amarillentas, en forma de espigas, que atraen a las abejas y mariposas.
-            </p>
-          </div>
-        </article>
-
-        <!-- Tarjeta 2: Porte, ramas y entorno -->
-        <article class="pastel-menta rounded-3xl overflow-hidden shadow-md flex flex-col tarjeta-animada">
-          <div class="h-52 overflow-hidden relative bg-emerald-100">
-            <img
-              src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/wAALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQAAPwA="
-              alt="Arbusto o árbol de Tepozán con sus hojas verdes y ramas en entorno natural"
-              class="w-full h-full object-cover foto-ampliable hover:scale-105 transition duration-500"
-              onclick="abrirVisor(this, 'Porte de 2 a 8 metros y entorno en Santiago Yeche', 'Puede crecer de 2 a 8 metros, como un arbusto grande o árbol pequeño, con corteza color café un poco rasposa; crece en el cerro, en las veredas, cerca de las casas y en las orillas de la milpa.')"
-            />
-            <span class="absolute top-3 left-3 bg-white/95 text-emerald-950 text-xs font-extrabold px-3 py-1.5 rounded-full shadow">
-              🌳 2 a 8 Metros
-            </span>
-          </div>
-          <div class="p-5 flex-1 space-y-2">
-            <h3 class="font-bold text-lg text-emerald-950">Altura, Corteza y Lugar</h3>
-            <p class="text-xs sm:text-sm text-emerald-950 leading-relaxed">
-              <strong>Altura:</strong> De 2 a 8 metros (arbusto grande o árbol pequeño). <strong>Corteza:</strong> Color café, un poco rasposa. Crece en cerros, veredas, cerca de casas y orillas de la milpa.
-            </p>
-          </div>
-        </article>
-
-        <!-- Tarjeta 3: Brote y hojas aterciopeladas blanquecinas -->
-        <article class="pastel-cielo rounded-3xl overflow-hidden shadow-md flex flex-col tarjeta-animada">
-          <div class="h-52 overflow-hidden relative bg-sky-100">
-            <img
-              src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/wAALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQAAPwA="
-              alt="Brote y hojas aterciopeladas blanquecinas con inflorescencia en espiga del Tepozán"
-              class="w-full h-full object-cover foto-ampliable hover:scale-105 transition duration-500"
-              onclick="abrirVisor(this, 'Hojas alargadas verdes arriba y blanquecinas suaves abajo', 'Hojas alargadas, verdes por arriba y blanquecinas y suavecitas por abajo, acompañadas de brotes e inflorescencia en espiga.')"
-            />
-            <span class="absolute top-3 left-3 bg-white/95 text-sky-950 text-xs font-extrabold px-3 py-1.5 rounded-full shadow">
-              🍃 Hojas Suaves
-            </span>
-          </div>
-          <div class="p-5 flex-1 space-y-2">
-            <h3 class="font-bold text-lg text-sky-950">Hojas Alargadas y Suaves</h3>
-            <p class="text-xs sm:text-sm text-sky-950 leading-relaxed">
-              <strong>Hojas:</strong> Alargadas, verdes por arriba y blanquecinas y suavecitas por abajo.
-            </p>
-          </div>
-        </article>
-
-      </div>
-
-      <!-- Lista detallada de características -->
-      <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-sm border-2 border-emerald-200">
-        <ul class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm sm:text-base text-slate-700 leading-relaxed">
-          <li class="pastel-menta rounded-2xl p-3.5">
-            <strong>Nombre científico:</strong> <span class="italic">Buddleja cordata</span>
-          </li>
-          <li class="pastel-cielo rounded-2xl p-3.5">
-            <strong>Nombre común en la comunidad:</strong> Tepozán
-          </li>
-          <li class="pastel-lavanda rounded-2xl p-3.5">
-            <strong>Altura:</strong> Puede crecer de 2 a 8 metros, como un arbusto grande o árbol pequeño.
-          </li>
-          <li class="pastel-rosa rounded-2xl p-3.5">
-            <strong>Hojas:</strong> Alargadas, verdes por arriba y blanquecinas y suavecitas por abajo.
-          </li>
-          <li class="pastel-crema rounded-2xl p-3.5">
-            <strong>Flores:</strong> Pequeñas, blancas o amarillentas, en forma de espigas, que atraen a las abejas y mariposas.
-          </li>
-          <li class="pastel-menta rounded-2xl p-3.5">
-            <strong>Corteza y dónde crece:</strong> Corteza color café, un poco rasposa; en el cerro, en las veredas, cerca de las casas y en las orillas de la milpa.
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- 3. EL TEPOZÁN EN LA COMUNIDAD, VALOR ECOLÓGICO Y USO MEDICINAL -->
-    <section id="comunidad-usos" class="bg-white rounded-3xl p-6 sm:p-10 shadow-md border-2 border-purple-200 space-y-6">
-      <div class="text-center max-w-2xl mx-auto space-y-2">
-        <span class="inline-block px-4 py-1 rounded-full pastel-rosa text-rose-950 font-extrabold text-xs uppercase tracking-wider">
-          Comunidad, Ecología y Medicina Tradicional
-        </span>
-        <h2 class="text-3xl sm:text-4xl font-bold text-emerald-950">El Tepozán en Santiago Yeche</h2>
-        <p class="text-slate-600 text-sm sm:text-base">
-          Selecciona cada pestaña para conocer su historia comunitaria, su valor ecológico y su uso medicinal:
-        </p>
-      </div>
-
-      <div class="flex flex-wrap justify-center gap-3">
-        <button type="button" onclick="cambiarPestana('pestana-medicinal', this)" class="pestana-btn activa px-5 py-3 rounded-2xl font-extrabold text-xs sm:text-sm border-2 border-emerald-300 bg-[#d8f3dc] text-emerald-950 transition cursor-pointer">
-          🌡️ Uso Medicinal: Bajar la Fiebre
-        </button>
-        <button type="button" onclick="cambiarPestana('pestana-comunidad', this)" class="pestana-btn px-5 py-3 rounded-2xl font-extrabold text-xs sm:text-sm border-2 border-sky-300 bg-[#d0ebff] text-sky-950 transition cursor-pointer">
-          👵 Sabiduría de los Abuelos
-        </button>
-        <button type="button" onclick="cambiarPestana('pestana-ecologia', this)" class="pestana-btn px-5 py-3 rounded-2xl font-extrabold text-xs sm:text-sm border-2 border-purple-300 bg-[#ede9fe] text-purple-950 transition cursor-pointer">
-          🐝 Valor Ecológico y Cuidado
-        </button>
-      </div>
-
-      <!-- Pestaña 1: Uso medicinal -->
-      <div id="pestana-medicinal" class="pestana-panel pastel-menta rounded-3xl p-6 sm:p-8">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-          <div class="md:col-span-8 space-y-3">
-            <h3 class="text-2xl font-bold text-emerald-950">Uso Medicinal: Para bajar la fiebre</h3>
-            <p class="text-emerald-950 leading-relaxed text-base">
-              En Santiago Yeche el Tepozán se usa principalmente para <strong>bajar la fiebre</strong>. Se usa cuando una persona tiene el cuerpo caliente por gripa o por infección, para ayudar a refrescar el cuerpo y sentirse mejor.
-            </p>
-            <p class="text-emerald-950 leading-relaxed text-base">
-              Cuando alguien tiene fiebre, sobre todo los niños, las familias buscan hojas de Tepozán para ayudar a bajarla.
-            </p>
-          </div>
-          <div class="md:col-span-4">
-            <div class="bg-white rounded-2xl p-3 border-2 border-emerald-300 shadow-xs space-y-2">
-              <div class="h-36 rounded-xl overflow-hidden bg-emerald-100">
-                <img
-                  src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/wAALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQAAPwA="
-                  alt="Brote y hojas aterciopeladas blanquecinas con inflorescencia en espiga del Tepozán"
-                  class="w-full h-full object-cover foto-ampliable hover:scale-105 transition duration-500"
-                  onclick="abrirVisor(this, 'Hojas y brotes del Tepozán para refrescar el cuerpo', 'Hojas aterciopeladas blanquecinas y brotes usados en el baño tradicional para ayudar a bajar la fiebre.')"
-                />
-              </div>
-              <p class="text-xs font-bold text-emerald-950 text-center">
-                Hojas suaves utilizadas en el baño tradicional
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Pestaña 2: Comunidad y abuelos -->
-      <div id="pestana-comunidad" class="pestana-panel hidden pastel-cielo rounded-3xl p-6 sm:p-8">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-          <div class="md:col-span-8 space-y-3">
-            <h3 class="text-2xl font-bold text-sky-950">El Tepozán en mi Comunidad</h3>
-            <p class="text-sky-950 leading-relaxed text-base">
-              En Santiago Yeche, el Tepozán forma parte de los conocimientos de nuestros abuelos y abuelas. Ellos nos enseñaron que las plantas del campo también curan y que debemos cuidarlas. Cuando alguien tiene fiebre, sobre todo los niños, las familias buscan hojas de Tepozán para ayudar a bajarla.
-            </p>
-          </div>
-          <div class="md:col-span-4">
-            <div class="bg-white rounded-2xl p-3 border-2 border-sky-300 shadow-xs space-y-2">
-              <div class="h-36 rounded-xl overflow-hidden bg-sky-100">
-                <img
-                  src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/wAALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQAAPwA="
-                  alt="Arbusto o árbol de Tepozán con sus hojas verdes y ramas en entorno natural"
-                  class="w-full h-full object-cover foto-ampliable hover:scale-105 transition duration-500"
-                  onclick="abrirVisor(this, 'Conocimiento transmitido en Santiago Yeche', 'Árbol o arbusto de Tepozán en entorno natural, parte de la memoria y el cuidado familiar en Santiago Yeche.')"
-                />
-              </div>
-              <p class="text-xs font-bold text-sky-950 text-center">
-                Saber heredado de generación en generación
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Pestaña 3: Valor ecológico -->
-      <div id="pestana-ecologia" class="pestana-panel hidden pastel-lavanda rounded-3xl p-6 sm:p-8">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-          <div class="md:col-span-8 space-y-3">
-            <h3 class="text-2xl font-bold text-purple-950">Protección del Suelo, Sombra y Polinizadores</h3>
-            <p class="text-purple-950 leading-relaxed text-base">
-              Además, el Tepozán ayuda al medio ambiente de la comunidad: protege el suelo del cerro, da sombra y sirve de alimento para los insectos polinizadores. Por eso es importante no cortarlo todo y dejar que siga creciendo.
-            </p>
-          </div>
-          <div class="md:col-span-4">
-            <div class="bg-white rounded-2xl p-3 border-2 border-purple-300 shadow-xs space-y-2">
-              <div class="h-36 rounded-xl overflow-hidden bg-purple-100">
-                <img
-                  src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/wAALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQAAPwA="
-                  alt="Racimo de flores en espiga amarillo-blanquecinas junto a la hoja alargada de textura suave del Tepozán"
-                  class="w-full h-full object-cover foto-ampliable hover:scale-105 transition duration-500"
-                  onclick="abrirVisor(this, 'Espigas florales y polinizadores del Tepozán', 'Racimo de flores en espiga amarillo-blanquecinas que alimentan a abejas y mariposas mientras protege el entorno.')"
-                />
-              </div>
-              <p class="text-xs font-bold text-purple-950 text-center">
-                Alimento para abejas y mariposas
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. FORMA DE PREPARACIÓN: BAÑO DE TEPOZÁN PARA LA FIEBRE (5 PASOS INTERACTIVOS) -->
-    <section id="preparacion" class="bg-white rounded-3xl p-6 sm:p-10 shadow-md border-2 border-amber-200 space-y-6">
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-100 pb-4">
-        <div class="space-y-1">
-          <span class="inline-block px-3.5 py-1 rounded-full pastel-crema text-amber-950 font-extrabold text-xs uppercase tracking-wider">
-            Preparación Tradicional Interactiva
-          </span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-emerald-950">Forma de Preparación: Baño de Tepozán para la fiebre</h2>
-          <p class="text-xs sm:text-sm text-slate-600">
-            Haz clic en cada uno de los 5 pasos para marcarlo como completado:
-          </p>
-        </div>
-        <button
-          type="button"
-          onclick="reiniciarPasos()"
-          class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition cursor-pointer"
-        >
-          🔄 Reiniciar pasos
-        </button>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
-        <div onclick="alternarPaso(this)" class="paso-tarjeta pastel-menta rounded-2xl p-4 cursor-pointer select-none tarjeta-animada">
-          <div class="flex items-center justify-between mb-2">
-            <span class="w-8 h-8 rounded-full bg-emerald-700 text-white font-extrabold flex items-center justify-center text-sm">1</span>
-            <span class="paso-marca text-lg" aria-hidden="true">⬜</span>
-          </div>
-          <p class="paso-texto text-xs sm:text-sm text-emerald-950 font-semibold leading-relaxed">
-            Se cortan varias ramas con hojas limpias de Tepozán.
-          </p>
-        </div>
-
-        <div onclick="alternarPaso(this)" class="paso-tarjeta pastel-crema rounded-2xl p-4 cursor-pointer select-none tarjeta-animada">
-          <div class="flex items-center justify-between mb-2">
-            <span class="w-8 h-8 rounded-full bg-amber-600 text-white font-extrabold flex items-center justify-center text-sm">2</span>
-            <span class="paso-marca text-lg" aria-hidden="true">⬜</span>
-          </div>
-          <p class="paso-texto text-xs sm:text-sm text-amber-950 font-semibold leading-relaxed">
-            Se ponen a hervir en una olla grande con suficiente agua durante 15 minutos.
-          </p>
-        </div>
-
-        <div onclick="alternarPaso(this)" class="paso-tarjeta pastel-cielo rounded-2xl p-4 cursor-pointer select-none tarjeta-animada">
-          <div class="flex items-center justify-between mb-2">
-            <span class="w-8 h-8 rounded-full bg-sky-600 text-white font-extrabold flex items-center justify-center text-sm">3</span>
-            <span class="paso-marca text-lg" aria-hidden="true">⬜</span>
-          </div>
-          <p class="paso-texto text-xs sm:text-sm text-sky-950 font-semibold leading-relaxed">
-            Se deja enfriar hasta que el agua esté tibia, no caliente.
-          </p>
-        </div>
-
-        <div onclick="alternarPaso(this)" class="paso-tarjeta pastel-lavanda rounded-2xl p-4 cursor-pointer select-none tarjeta-animada">
-          <div class="flex items-center justify-between mb-2">
-            <span class="w-8 h-8 rounded-full bg-purple-600 text-white font-extrabold flex items-center justify-center text-sm">4</span>
-            <span class="paso-marca text-lg" aria-hidden="true">⬜</span>
-          </div>
-          <p class="paso-texto text-xs sm:text-sm text-purple-950 font-semibold leading-relaxed">
-            Se cuela y con esa agua tibia se baña a la persona con fiebre o se le ponen paños mojados en la frente, brazos y piernas.
-          </p>
-        </div>
-
-        <div onclick="alternarPaso(this)" class="paso-tarjeta pastel-rosa rounded-2xl p-4 cursor-pointer select-none tarjeta-animada">
-          <div class="flex items-center justify-between mb-2">
-            <span class="w-8 h-8 rounded-full bg-rose-600 text-white font-extrabold flex items-center justify-center text-sm">5</span>
-            <span class="paso-marca text-lg" aria-hidden="true">⬜</span>
-          </div>
-          <p class="paso-texto text-xs sm:text-sm text-rose-950 font-semibold leading-relaxed">
-            Después del baño se debe secar bien, abrigarse y descansar.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. GALERÍA VISUAL CON LAS 3 FOTOGRAFÍAS REALES ADJUNTAS -->
-    <section id="galeria" class="bg-white rounded-3xl p-6 sm:p-10 shadow-md border-2 border-rose-200 space-y-6">
-      <div class="text-center max-w-2xl mx-auto space-y-2">
-        <span class="inline-block px-4 py-1 rounded-full pastel-rosa text-rose-950 font-extrabold text-xs uppercase tracking-wider">
-          Galería Fotográfica Real
-        </span>
-        <h2 class="text-3xl sm:text-4xl font-bold text-emerald-950">Fotografías del Tepozán</h2>
-        <p class="text-slate-600 text-sm sm:text-base">
-          Haz clic en cualquiera de las fotografías reales para verla en tamaño ampliado con su descripción:
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-
-        <!-- Foto 1: Racimo de flores en espiga amarillo-blanquecinas junto a hoja suave -->
-        <figure class="pastel-crema rounded-3xl overflow-hidden shadow-sm tarjeta-animada flex flex-col">
-          <div class="h-56 overflow-hidden bg-amber-100">
-            <img
-              src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/wAALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQAAPwA="
-              alt="Racimo de flores en espiga amarillo-blanquecinas junto a la hoja alargada de textura suave del Tepozán"
-              class="w-full h-full object-cover foto-ampliable hover:scale-105 transition duration-500"
-              onclick="abrirVisor(this, 'Flores en espiga y hoja suave del Tepozán', 'Racimo de flores en espiga amarillo-blanquecinas junto a la hoja alargada de textura suave del Tepozán (Buddleja cordata).')"
-            />
-          </div>
-          <figcaption class="p-4 text-xs sm:text-sm font-semibold text-amber-950 leading-snug">
-            Racimo de flores en espiga amarillo-blanquecinas junto a la hoja alargada de textura suave del Tepozán.
-          </figcaption>
-        </figure>
-
-        <!-- Foto 2: Arbusto o árbol de Tepozán con hojas verdes y ramas -->
-        <figure class="pastel-menta rounded-3xl overflow-hidden shadow-sm tarjeta-animada flex flex-col">
-          <div class="h-56 overflow-hidden bg-emerald-100">
-            <img
-              src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/wAALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQAAPwA="
-              alt="Arbusto o árbol de Tepozán con sus hojas verdes y ramas en entorno natural"
-              class="w-full h-full object-cover foto-ampliable hover:scale-105 transition duration-500"
-              onclick="abrirVisor(this, 'Árbol o arbusto de Tepozán en su entorno', 'Arbusto o árbol de Tepozán con sus hojas verdes y ramas en entorno natural, resistente al frío, al sol y a la sequía.')"
-            />
-          </div>
-          <figcaption class="p-4 text-xs sm:text-sm font-semibold text-emerald-950 leading-snug">
-            Arbusto o árbol de Tepozán con sus hojas verdes y ramas en entorno natural.
-          </figcaption>
-        </figure>
-
-        <!-- Foto 3: Brote y hojas aterciopeladas blanquecinas con inflorescencia en espiga -->
-        <figure class="pastel-cielo rounded-3xl overflow-hidden shadow-sm tarjeta-animada flex flex-col">
-          <div class="h-56 overflow-hidden bg-sky-100">
-            <img
-              src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/wAALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQAAPwA="
-              alt="Brote y hojas aterciopeladas blanquecinas con inflorescencia en espiga del Tepozán"
-              class="w-full h-full object-cover foto-ampliable hover:scale-105 transition duration-500"
-              onclick="abrirVisor(this, 'Brote y hojas aterciopeladas blanquecinas en espiga', 'Brote y hojas aterciopeladas blanquecinas con inflorescencia en espiga del Tepozán (Buddleja cordata).')"
-            />
-          </div>
-          <figcaption class="p-4 text-xs sm:text-sm font-semibold text-sky-950 leading-snug">
-            Brote y hojas aterciopeladas blanquecinas con inflorescencia en espiga del Tepozán.
-          </figcaption>
-        </figure>
-
-      </div>
-    </section>
-
-    <!-- 6. PRECAUCIÓN MÉDICA Y FRASE TRADICIONAL DE LOS ABUELOS -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-      <div class="lg:col-span-6 pastel-crema rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col justify-between space-y-4">
-        <div class="space-y-3">
-          <span class="inline-block bg-amber-300/80 text-amber-950 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase">
-            ⚠️ Precaución Médica
-          </span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-amber-950">Precaución</h2>
-          <p class="text-amber-950 leading-relaxed text-base">
-            Es un remedio tradicional de la comunidad, no sustituye la atención médica. Si la fiebre es muy alta, dura más de 2 días o la persona se siente muy mal, se debe acudir al centro de salud.
-          </p>
-        </div>
-        <p class="text-xs font-bold text-amber-950 pt-3 border-t border-amber-400/50">
-          Ante síntomas graves o persistentes, acude siempre a valoración médica profesional.
-        </p>
-      </div>
-
-      <div class="lg:col-span-6 pastel-menta rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col justify-center text-center space-y-3">
-        <div class="text-3xl" aria-hidden="true">🌿💚</div>
-        <blockquote class="font-display text-xl sm:text-2xl font-bold text-emerald-950 leading-snug">
-          "Las plantas de nuestra comunidad son la medicina de nuestros abuelos, cuidémoslas y usémoslas con respeto y sabiduría."
-        </blockquote>
-        <p class="text-xs sm:text-sm font-extrabold text-emerald-800 uppercase tracking-wide">
-          Santiago Yeche, Jocotitlán, Estado de México
-        </p>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Pie de página -->
-  <footer class="bg-emerald-900 text-emerald-50 py-8 px-4 mt-10 border-t-4 border-emerald-400">
-    <div class="max-w-6xl mx-auto text-center space-y-2">
-      <p class="font-display font-bold text-base sm:text-lg">
-        Proyecto Escolar - Planta Medicinal Endémica de Santiago Yeche: Tepozán
-      </p>
-      <p class="text-xs sm:text-sm text-emerald-200">
-        <i>Buddleja cordata</i> · Jocotitlán, Estado de México · Hecho con HTML, CSS y JavaScript
-      </p>
-    </div>
-  </footer>
-
-  <!-- Visor modal para ver cualquier fotografía en grande -->
-  <div
-    id="visor-modal"
-    class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-xs p-4 flex items-center justify-center"
-    onclick="cerrarVisorFondo(event)"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="visor-titulo"
-  >
-    <div class="bg-white max-w-2xl w-full rounded-3xl overflow-hidden shadow-2xl border-2 border-emerald-200">
-      <div class="flex items-center justify-between px-5 py-3.5 bg-emerald-50 border-b border-emerald-200">
-        <h3 id="visor-titulo" class="font-bold text-base sm:text-lg text-emerald-950">Fotografía del Tepozán</h3>
-        <button
-          type="button"
-          onclick="cerrarVisor()"
-          class="px-3 py-1 rounded-full bg-white hover:bg-emerald-100 text-emerald-950 font-extrabold text-xs border border-emerald-300 transition cursor-pointer"
-        >
-          ✕ Cerrar
-        </button>
-      </div>
-      <div class="bg-slate-900 flex items-center justify-center max-h-[65vh] overflow-hidden">
-        <img id="visor-imagen" src="" alt="" class="w-full max-h-[65vh] object-contain" />
-      </div>
-      <div class="p-5 bg-white">
-        <p id="visor-descripcion" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
-      </div>
-    </div>
-  </div>
-
-  <!-- Notificación flotante -->
-  <div
-    id="notificacion-toast"
-    class="fixed bottom-5 right-5 z-50 hidden translate-y-4 opacity-0 transition-all duration-300 bg-emerald-900 text-white px-4 py-3 rounded-2xl shadow-lg border border-emerald-400 text-xs sm:text-sm font-bold"
-  >
-    <span id="notificacion-texto"></span>
-  </div>
-
-  <script>
-    /**
-     * Cambia la pestaña activa en la sección de usos, comunidad y ecología.
-     */
-    function cambiarPestana(panelId, boton) {
-      document.querySelectorAll(".pestana-panel").forEach(function (panel) {
-        panel.classList.add("hidden");
-      });
-      document.querySelectorAll(".pestana-btn").forEach(function (btn) {
-        btn.classList.remove("activa");
-      });
-
-      const panelSeleccionado = document.getElementById(panelId);
-      if (panelSeleccionado) {
-        panelSeleccionado.classList.remove("hidden");
-      }
-      if (boton) {
-        boton.classList.add("activa");
-      }
-    }
-
-    /**
-     * Marca o desmarca un paso de preparación en la receta del baño de Tepozán.
-     */
-    function alternarPaso(tarjeta) {
-      tarjeta.classList.toggle("completado");
-      const marca = tarjeta.querySelector(".paso-marca");
-      if (marca) {
-        marca.textContent = tarjeta.classList.contains("completado") ? "✅" : "⬜";
-      }
-    }
-
-    /**
-     * Reinicia todos los pasos de preparación a su estado inicial.
-     */
-    function reiniciarPasos() {
-      document.querySelectorAll(".paso-tarjeta").forEach(function (tarjeta) {
-        tarjeta.classList.remove("completado");
-        const marca = tarjeta.querySelector(".paso-marca");
-        if (marca) {
-          marca.textContent = "⬜";
-        }
-      });
-      mostrarNotificacion("Pasos reiniciados");
-    }
-
-    /**
-     * Abre el visor modal mostrando la fotografía seleccionada en grande.
-     */
-    function abrirVisor(imgElemento, titulo, descripcion) {
-      const modal = document.getElementById("visor-modal");
-      const visorImg = document.getElementById("visor-imagen");
-      const visorTitulo = document.getElementById("visor-titulo");
-      const visorDesc = document.getElementById("visor-descripcion");
-      if (!modal || !visorImg || !imgElemento) return;
-
-      visorImg.src = imgElemento.src;
-      visorImg.alt = imgElemento.alt || titulo;
-      visorTitulo.textContent = titulo;
-      visorDesc.textContent = descripcion;
-
-      modal.classList.remove("hidden");
-      document.body.style.overflow = "hidden";
-    }
-
-    /**
-     * Cierra el visor modal.
-     */
-    function cerrarVisor() {
-      const modal = document.getElementById("visor-modal");
-      if (!modal) return;
-      modal.classList.add("hidden");
-      document.body.style.overflow = "";
-    }
-
-    /**
-     * Cierra el visor modal si el usuario hace clic fuera del cuadro blanco.
-     */
-    function cerrarVisorFondo(evento) {
-      if (evento.target && evento.target.id === "visor-modal") {
-        cerrarVisor();
-      }
-    }
-
-    document.addEventListener("keydown", function (evento) {
-      if (evento.key === "Escape") {
-        cerrarVisor();
-      }
-    });
-
-    /**
-     * Copia el código HTML completo de la página al portapapeles.
-     */
-    function copiarCodigoHTML() {
-      const codigoCompleto = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-      const areaTemporal = document.createElement("textarea");
-      areaTemporal.value = codigoCompleto;
-      areaTemporal.style.position = "fixed";
-      areaTemporal.style.left = "-9999px";
-      document.body.appendChild(areaTemporal);
-      areaTemporal.select();
-
-      try {
-        document.execCommand("copy");
-        mostrarNotificacion("¡Código HTML completo copiado!");
-      } catch (error) {
-        mostrarNotificacion("No se pudo copiar el código automáticamente.");
-      }
-
-      document.body.removeChild(areaTemporal);
-    }
-
-    /**
-     * Muestra una notificación breve en la esquina inferior derecha.
-     */
-    function mostrarNotificacion(mensaje) {
-      const toast = document.getElementById("notificacion-toast");
-      const texto = document.getElementById("notificacion-texto");
-      if (!toast || !texto) return;
-
-      texto.textContent = mensaje;
-      toast.classList.remove("hidden");
-      requestAnimationFrame(function () {
-        toast.classList.remove("translate-y-4", "opacity-0");
-      });
-
-      setTimeout(function () {
-        toast.classList.add("translate-y-4", "opacity-0");
-        setTimeout(function () {
-          toast.classList.add("hidden");
-        }, 300);
-      }, 2600);
-    }
-  </script>
-</body>
-</html>
-```
